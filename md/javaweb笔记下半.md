@@ -16,17 +16,17 @@ AOP：Aspect Oriented Programming（面向切面编程、面向方面编程）�
 
 比如，我们这里有一个项目，项目中开发了很多的业务功能。然而有一些业务功能执行效率比较低，执行耗时较长，我们需要针对于这些业务方法进行优化。 那首先第一步就需要定位出执行耗时比较长的业务方法，再针对于业务方法再来进行优化。
 
-![img](D:/Typora/img/JavawebAi/1747704002840-7-1747845491051-1.png)
+![img](../img/JavawebAi/1747704002840-7-1747845491051-1.png)
 
 此时我们就需要统计当前这个项目当中每一个业务方法的执行耗时。那么统计每一个业务方法的执行耗时该怎么实现？
 
 可能多数人首先想到的就是在每一个业务方法运行之前，记录这个方法运行的开始时间。在这个方法运行完毕之后，再来记录这个方法运行的结束时间。拿结束时间减去开始时间，不就是这个方法的执行耗时吗。
 
-![img](D:/Typora/img/JavawebAi/1747704002841-8-1747845491053-5.png)
+![img](../img/JavawebAi/1747704002841-8-1747845491053-5.png)
 
 而这个功能如果通过AOP来实现，我们只需要单独定义下面这一小段代码即可，不需要修改原始的任何业务方法即可记录每一个业务方法的执行耗时。
 
-![img](D:/Typora/img/JavawebAi/1747704002841-9-1747845491052-4.png)
+![img](../img/JavawebAi/1747704002841-9-1747845491052-4.png)
 
 所以，AOP的优势主要体现在以下四个方面：
 
@@ -48,7 +48,7 @@ AOP：Aspect Oriented Programming（面向切面编程、面向方面编程）�
 
 在原始的实现方式中，我们需要在业务层的也一个方法执行执行，获取方法运行的开始时间； 然后运行原始的方法逻辑； 最后在每一个方法运行结束时，获取方法运行结束时间，计算执行耗时。
 
-![img](D:/Typora/img/JavawebAi/1747704609900-16-1747845491052-2.png)
+![img](../img/JavawebAi/1747704609900-16-1747845491052-2.png)
 
 - **SpringAOP实现步骤：**
 
@@ -103,24 +103,24 @@ AOP面向切面编程的一些优势：
 - **连接点：JoinPoint**，可以被AOP控制的方法（暗含方法执行时的相关信息）
 	- 连接点指的是可以被aop控制的方法。例如：入门程序当中所有的业务方法都是可以被aop控制的方法。
 	- 在SpringAOP提供的JoinPoint当中，封装了连接点方法在执行时的相关信息。（后面会有具体的讲解）
-	- ![img](D:/Typora/img/JavawebAi/1747748980946-5-1747845491052-3.png)
+	- ![img](../img/JavawebAi/1747748980946-5-1747845491052-3.png)
 
 - **通知：Advice**，指哪些重复的逻辑，也就是共性功能（最终体现为一个方法）
 	- 在入门程序中是需要统计各个业务方法的执行耗时的，此时我们就需要在这些业务方法运行开始之前，先记录这个方法运行的开始时间，在每一个业务方法运行结束的时候，再来记录这个方法运行的结束时间。
 	- 是在AOP面向切面编程当中，我们只需要将这部分重复的代码逻辑抽取出来单独定义。抽取出来的这一部分重复的逻辑，也就是共性的功能。
-	- ![img](D:/Typora/img/JavawebAi/1747748980876-1-1747845491053-7.png)
+	- ![img](../img/JavawebAi/1747748980876-1-1747845491053-7.png)
 
 - **切入点：PointCut**，匹配连接点的条件，通知仅会在切入点方法执行时被应用。
 	- 在通知当中，我们所定义的共性功能到底要应用在哪些方法上？此时就涉及到了切入点pointcut概念。切入点指的是匹配连接点的条件。通知仅会在切入点方法运行时才会被应用。
 	- 在aop的开发当中，我们通常会通过一个切入点表达式来描述切入点(后面会有详解)。
-	- ![img](D:/Typora/img/JavawebAi/1747748980876-2-1747845491053-8.png)
+	- ![img](../img/JavawebAi/1747748980876-2-1747845491053-8.png)
 	- 假如：切入点表达式改为DeptServiceImpl.list()，此时就代表仅仅只有list这一个方法是切入点。只有list()方法在运行的时候才会应用通知。
 
 - **切面：Aspect**，描述通知与切入点的对应关系（通知+切入点）
 
 当通知和切入点结合在一起，就形成了一个切面。通过切面就能够描述当前aop程序需要针对于哪个原始方法，在什么时候执行什么样的操作。
 
-![img](D:/Typora/img/JavawebAi/1747748980876-3-1747845491053-6.png)
+![img](../img/JavawebAi/1747748980876-3-1747845491053-6.png)
 
 而切面所在的类，称之为切面类（被`@Aspect`注解标识的类）。
 
@@ -128,11 +128,11 @@ AOP面向切面编程的一些优势：
 
 目标对象指的就是通知所应用的对象，我们就称之为目标对象。
 
-![img](D:/Typora/img/JavawebAi/1747748980877-4-1747845491053-9.png)
+![img](../img/JavawebAi/1747748980877-4-1747845491053-9.png)
 
 AOP的核心概念我们介绍完毕之后，接下来我们再来分析一下我们所定义的通知是如何与目标对象结合在一起，对目标对象当中的方法进行功能增强的。
 
-![img](D:/Typora/img/JavawebAi/1747749138039-16-1747845491053-10.png)
+![img](../img/JavawebAi/1747749138039-16-1747845491053-10.png)
 
 Spring的AOP底层是基于动态代理技术来实现的，也就是说在程序运行的时候，会自动的基于动态代理技术为目标对象生成一个对应的代理对象。在代理对象当中就会对目标对象当中的原始方法进行功能的增强。
 
@@ -317,7 +317,7 @@ public class MyAspect4 {
 > 1. 把DeptServiceImpl实现类中模拟异常的代码删除或注释掉。
 > 2. 注释掉其他切面类(把`@Aspect`注释即可)，仅保留MyAspect2、MyAspect3、MyAspect4 ，这样就可以清晰看到执行的结果，而不被其他切面类干扰。
 
-![img](D:/Typora/img/JavawebAi/1747750339603-19-1747845491053-11.png)
+![img](../img/JavawebAi/1747750339603-19-1747845491053-11.png)
 
 - 通过以上程序运行可以看出在不同切面类中，默认按照切面类的类名字母排序：
 	- 目标方法前的通知方法：字母排名靠前的先执行
@@ -386,7 +386,7 @@ public class MyAspect4 {
 
 重新启动SpringBoot服务，测试通知执行顺序：
 
-![img](D:/Typora/img/JavawebAi/1747750369413-22-1747845491053-12.png)
+![img](../img/JavawebAi/1747750369413-22-1747845491053-12.png)
 
 > **通知的执行顺序大家主要知道两点即可：**
 >
@@ -402,9 +402,9 @@ public class MyAspect4 {
 - 作用：主要用来决定项目中的哪些方法需要加入通知
 - 常见形式：
 	- execution(……)：根据方法的签名来匹配
-	- ![img](D:/Typora/img/JavawebAi/1747750572730-25-1747845491053-13.png)
+	- ![img](../img/JavawebAi/1747750572730-25-1747845491053-13.png)
 	- @annotation(……) ：根据注解匹配
-	- ![img](D:/Typora/img/JavawebAi/1747750572731-26-1747845491053-14.png)
+	- ![img](../img/JavawebAi/1747750572731-26-1747845491053-14.png)
 
 首先我们先学习第一种最为常见的execution切入点表达式。
 
@@ -687,7 +687,7 @@ public class MyAspect6 {
 - 问题4：最后一个问题，切入点表达式我们该怎么写？
 	- 答案：使用 `@annotation` 来描述切入点表达式。要匹配业务接口当中所有的增删改的方法，而增删改方法在命名上没有共同的前缀或后缀。此时如果使用`execution`切入点表达式也可以，但是会比较繁琐。 当遇到增删改的方法名没有规律时，就可以使用 `@annotation`切入点表达式
 
-![img](D:/Typora/img/JavawebAi/1747751204429-31-1747845491053-15.png)
+![img](../img/JavawebAi/1747751204429-31-1747845491053-15.png)
 
 简单分析了一下大概的实现思路后，接下来我们就要来完成案例了。案例的实现步骤其实就两步：
 
@@ -900,11 +900,11 @@ public class ClazzController {
 
 - 对于`@Around`通知，获取连接点信息只能使用`ProceedingJoinPoint`类型
 
-![img](D:/Typora/img/JavawebAi/1747788270939-2-1747845491053-16.png)
+![img](../img/JavawebAi/1747788270939-2-1747845491053-16.png)
 
 - 对于其他四种通知，获取连接点信息只能使用`JoinPoint`，它是`ProceedingJoinPoint`的父类型
 
-![img](D:/Typora/img/JavawebAi/1747788270897-1-1747845491053-17.png)
+![img](../img/JavawebAi/1747788270897-1-1747845491053-17.png)
 
 1. ### 获取当前登录员工
 
@@ -917,7 +917,7 @@ public class ClazzController {
 - ThreadLocal 并不是一个Thread，而是Thread的局部变量。
 - ThreadLocal为每个线程提供一份单独的存储空间，具有线程隔离的效果，不同的线程之间不会相互干扰。
 
-![img](D:/Typora/img/JavawebAi/1747788279966-7-1747845491053-18.png)
+![img](../img/JavawebAi/1747788279966-7-1747845491053-18.png)
 
 - 常见方法：
 	- `public void set(T value)`` `  设置当前线程的线程局部变量的值
@@ -926,7 +926,7 @@ public class ClazzController {
 
 1. #### 记录当前登录员工
 
-![img](D:/Typora/img/JavawebAi/1747789210477-10-1747845491053-19.png)
+![img](../img/JavawebAi/1747789210477-10-1747845491053-19.png)
 
 具体操作步骤：
 
@@ -1081,7 +1081,7 @@ public class OperationLogAspect {
 
 代码优化完毕之后，我们重新启动服务测试。就可以看到，可以获取到不同的登录用户信息了。
 
-![img](D:/Typora/img/JavawebAi/1747789229821-13-1747845491053-21.png)
+![img](../img/JavawebAi/1747789229821-13-1747845491053-21.png)
 
 > 在同一个线程/同一个请求中，进行数据共享就可以使用 ThreadLocal。
 
@@ -1123,13 +1123,13 @@ server:
 
 - properties、yaml、yml三种配置文件同时存在。 配置好了，启动服务，测试一下：
 
-![img](D:/Typora/img/JavawebAi/1747790490484-16-1747845491053-20.png)
+![img](../img/JavawebAi/1747790490484-16-1747845491053-20.png)
 
 properties、yaml、yml三种配置文件，优先级最高的是properties
 
 - yaml、yml两种配置文件同时存在
 
-![img](D:/Typora/img/JavawebAi/1747790490485-17-1747845491053-22.png)
+![img](../img/JavawebAi/1747790490485-17-1747845491053-22.png)
 
 > yaml、yml 两种配置文件，优先级最高的是yml。
 >
@@ -1159,15 +1159,15 @@ properties、yaml、yml三种配置文件，优先级最高的是properties
 
 - 编辑启动程序的配置信息
 
-![img](D:/Typora/img/JavawebAi/1747790589891-22-1747845491053-23.png)
+![img](../img/JavawebAi/1747790589891-22-1747845491053-23.png)
 
 打开之后，选择 `Modify options` , 选择 `Add VM options`, `Program arguments`
 
-![img](D:/Typora/img/JavawebAi/1747790589891-23-1747845491053-24.png)
+![img](../img/JavawebAi/1747790589891-23-1747845491053-24.png)
 
 重启服务，同时配置Tomcat端口(application.properties、系统属性、命令行参数)，测试哪个Tomcat端口号生效：
 
-![img](D:/Typora/img/JavawebAi/1747790589891-24-1747845491053-27.png)
+![img](../img/JavawebAi/1747790589891-24-1747845491053-27.png)
 
 > 说明，命令行参数的优先级时最高的，同时配置的情况下，命令行参数的配置项生效。
 
@@ -1183,17 +1183,17 @@ java -Dserver.port=9000 -jar XXXXX.jar --server.port=10010
 
 1. 执行maven打包指令package，把项目打成jar文件
 
-![img](D:/Typora/img/JavawebAi/1747790674124-31-1747845491053-25.png)
+![img](../img/JavawebAi/1747790674124-31-1747845491053-25.png)
 
 1. 使用命令：java -jar 方式运行jar文件程序。
 
 同时设置Java系统属性和命令行参数
 
-![img](D:/Typora/img/JavawebAi/1747790674125-32-1747845491053-26.png)
+![img](../img/JavawebAi/1747790674125-32-1747845491053-26.png)
 
 仅设置Java系统属性
 
-![img](D:/Typora/img/JavawebAi/1747790674125-33-1747845491053-28.png)
+![img](../img/JavawebAi/1747790674125-33-1747845491053-28.png)
 
 > **注意事项：**
 >
@@ -1232,7 +1232,7 @@ java -Dserver.port=9000 -jar XXXXX.jar --server.port=10010
 
 - 可以借助Spring中的@Scope注解来进行配置作用域
 
-![img](D:/Typora/img/JavawebAi/1747838059747-2-1747838205246-1-1747845491053-30.png)
+![img](../img/JavawebAi/1747838059747-2-1747838205246-1-1747845491053-30.png)
 
 **1). 测试一**
 
@@ -1277,7 +1277,7 @@ class SpringbootWebConfig2ApplicationTests {
 
 重启SpringBoot服务，运行测试方法，查看控制台打印的日志：
 
-![img](D:/Typora/img/JavawebAi/1747838059717-1-1747838205246-2-1747845491053-29.png)
+![img](../img/JavawebAi/1747838059717-1-1747838205246-2-1747845491053-29.png)
 
 > **注意事项：**
 >
@@ -1307,7 +1307,7 @@ public class DeptController {
 
 重启SpringBoot服务，再次执行测试方法，查看控制吧打印的日志：
 
-![img](D:/Typora/img/JavawebAi/1747838069645-7-1747838205247-3-1747845491054-31.png)
+![img](../img/JavawebAi/1747838069645-7-1747838205247-3-1747845491054-31.png)
 
 > **注意事项：**
 >
@@ -1326,11 +1326,11 @@ SpringBoot框架之所以使用起来更简单更快捷，是因为SpringBoot框
 
 假如我们没有使用SpringBoot，用的是Spring框架进行web程序的开发，此时我们就需要引入web程序开发所需要的一些依赖。
 
-![img](D:/Typora/img/JavawebAi/1747842009973-8-1747845491054-32.png)
+![img](../img/JavawebAi/1747842009973-8-1747845491054-32.png)
 
 当我们引入了 spring-boot-starter-web 之后，maven会通过**依赖传递**特性，将web开发所需的常见依赖都传递下来。
 
-![img](D:/Typora/img/JavawebAi/1747842009942-7-1747845491054-33.png)
+![img](../img/JavawebAi/1747842009942-7-1747845491054-33.png)
 
 > - 在SpringBoot给我们提供的这些起步依赖当中，已提供了当前程序开发所需要的所有的常见依赖(官网地址：https://docs.spring.io/spring-boot/docs/2.7.7/reference/htmlsingle/#using.build-systems.starters)。
 > - 比如：springboot-starter-web，这是web开发的起步依赖，在web开发的起步依赖当中，就集成了web开发中常见的依赖：json、web、webmvc、tomcat等。我们只需要引入这一个起步依赖，其他的依赖都会自动的通过Maven的依赖传递进来。
@@ -1339,7 +1339,7 @@ SpringBoot框架之所以使用起来更简单更快捷，是因为SpringBoot框
 
 SpringBoot的自动配置就是当spring容器启动后，一些配置类、bean对象就自动存入到了IOC容器中，不需要我们手动去声明，从而简化了开发，省去了繁琐的配置操作。
 
-![img](D:/Typora/img/JavawebAi/1747842193655-13-1747845491054-34.png)
+![img](../img/JavawebAi/1747842193655-13-1747845491054-34.png)
 
 比如，在我们前面讲解AOP记录日志的那个案例中，我们要将一个对象转为json，直接注入一个Gson，然后就可以直接使用了。而我们在我们整个项目中，也并未配置Gson这个类型的bean，为什么可以直接注入使用呢？ 原因就是因为这个bean，springboot中已经帮我们自动配置完毕了，我们是可以直接使用的。
 
@@ -1354,7 +1354,7 @@ SpringBoot的自动配置就是当spring容器启动后，一些配置类、bean
 - 准备工作：在Idea中导入"资料\03. 自动配置原理" 下的 `itheima-utils` 工程
 - 在SpringBoot项目 `spring-boot-web-config` 工程中，通过坐标引入`itheima-utils`依赖
 
-![img](D:/Typora/img/JavawebAi/1747842193656-14-1747845491054-36.png)
+![img](../img/JavawebAi/1747842193656-14-1747845491054-36.png)
 
 1、引入的 `itheima-utils` 中配置如下:
 
@@ -1386,7 +1386,7 @@ public class AutoConfigurationTests {
 
 3、执行测试方法
 
-![img](D:/Typora/img/JavawebAi/1747842193657-15-1747845491054-35.png)
+![img](../img/JavawebAi/1747842193657-15-1747845491054-35.png)
 
 > 异常信息描述： 没有com.example.TokenParse类型的bean
 >
@@ -1419,7 +1419,7 @@ public class SpringbootWebConfigApplication {
 
 重新执行测试方法，控制台日志输出：
 
-![img](D:/Typora/img/JavawebAi/1747842193657-16-1747845491054-39.png)
+![img](../img/JavawebAi/1747842193657-16-1747845491054-39.png)
 
 > 大家可以想象一下，如果采用以上这种方式来完成自动配置，那我们进行项目开发时，当需要引入大量的第三方的依赖，就需要在启动类上配置N多要扫描的包，这种方式会很繁琐。而且这种大面积的扫描性能也比较低。
 >
@@ -1481,7 +1481,7 @@ public class SpringbootWebConfig2Application {
 
 执行测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747842437596-25-1747845491054-37.png)
+![img](../img/JavawebAi/1747842437596-25-1747845491054-37.png)
 
 以上四种方式都可以完成导入操作，但是第4种方式会更方便更优雅，而这种方式也是SpringBoot当中所采用的方式。
 
@@ -1497,7 +1497,7 @@ public class SpringbootWebConfig2Application {
 
 要搞清楚SpringBoot的自动配置原理，要从SpringBoot启动类上使用的核心注解`@SpringBootApplication`开始分析：
 
-![img](D:/Typora/img/JavawebAi/1747844599230-28-1747845491054-40.png)
+![img](../img/JavawebAi/1747844599230-28-1747845491054-40.png)
 
 在`@SpringBootApplication`注解中包含了：
 
@@ -1508,7 +1508,7 @@ public class SpringbootWebConfig2Application {
 
 - **我们先来看第一个注解：****`@SpringBootConfiguration`**
 
-![img](D:/Typora/img/JavawebAi/1747844599233-29-1747845491054-38.png)
+![img](../img/JavawebAi/1747844599233-29-1747845491054-38.png)
 
 > @SpringBootConfiguration注解上使用了@Configuration，表明SpringBoot启动类就是一个配置类。
 >
@@ -1516,7 +1516,7 @@ public class SpringbootWebConfig2Application {
 
 - **接下来再先看****`@ComponentScan`****注解：**
 
-![img](D:/Typora/img/JavawebAi/1747844599236-30-1747845491054-41.png)
+![img](../img/JavawebAi/1747844599236-30-1747845491054-41.png)
 
 > @ComponentScan注解是用来进行组件扫描的，扫描启动类所在的包及其子包下所有被@Component及其衍生注解声明的类。
 >
@@ -1524,25 +1524,25 @@ public class SpringbootWebConfig2Application {
 
 - **最后我们来看看****`@EnableAutoConfiguration`****注解（自动配置核心注解）：**
 
-![img](D:/Typora/img/JavawebAi/1747844599236-31-1747845491054-42.png)
+![img](../img/JavawebAi/1747844599236-31-1747845491054-42.png)
 
 使用`@Import`注解，导入了实现`ImportSelector`接口的实现类。
 
 `AutoConfigurationImportSelector`类是`ImportSelector`接口的实现类。
 
-![img](D:/Typora/img/JavawebAi/1747844599237-32-1747845491054-43.png)
+![img](../img/JavawebAi/1747844599237-32-1747845491054-43.png)
 
 `AutoConfigurationImportSelector`类中重写了`ImportSelector`接口的`selectImports()`方法：
 
-![img](D:/Typora/img/JavawebAi/1747844599237-33-1747845491054-45.png)
+![img](../img/JavawebAi/1747844599237-33-1747845491054-45.png)
 
 > selectImports()方法底层调用getAutoConfigurationEntry()方法，获取可自动配置的配置类信息集合
 
-![img](D:/Typora/img/JavawebAi/1747844599238-34-1747845491054-44.png)
+![img](../img/JavawebAi/1747844599238-34-1747845491054-44.png)
 
 > getAutoConfigurationEntry()方法通过调用getCandidateConfigurations(annotationMetadata, attributes)方法获取在配置文件中配置的所有自动配置类的集合
 
-![img](D:/Typora/img/JavawebAi/1747844599238-35-1747845491054-46.png)
+![img](../img/JavawebAi/1747844599238-35-1747845491054-46.png)
 
 > `getCandidateConfigurations`方法的功能：
 >
@@ -1552,21 +1552,21 @@ public class SpringbootWebConfig2Application {
 
 - 通常在引入的起步依赖中，都有包含以上文件 
 
-![img](D:/Typora/img/JavawebAi/1747844599238-36-1747845491054-50.png)
+![img](../img/JavawebAi/1747844599238-36-1747845491054-50.png)
 
 在前面在给大家演示自动配置的时候，我们直接在测试类当中注入了一个叫`gson`的bean对象，进行JSON格式转换。虽然我们没有配置bean对象，但是我们是可以直接注入使用的。原因就是因为在自动配置类当中做了自动配置。到底是在哪个自动配置类当中做的自动配置呢？我们通过搜索来查询一下。
 
 在`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 配置文件中指定了第三方依赖Gson的配置类：`GsonAutoConfiguration`
 
-![img](D:/Typora/img/JavawebAi/1747844599238-37-1747845491054-47.png)
+![img](../img/JavawebAi/1747844599238-37-1747845491054-47.png)
 
 打开上面的第三方依赖中提供的 `GsonAutoConfiguration` 类：
 
-![img](D:/Typora/img/JavawebAi/1747844599239-38-1747845491054-48.png)
+![img](../img/JavawebAi/1747844599239-38-1747845491054-48.png)
 
 在`GsonAutoConfiguration`类上，添加了注解`@AutoConfiguration`，通过查看源码，可以明确：`GsonAutoConfiguration` 类是一个配置。
 
-![img](D:/Typora/img/JavawebAi/1747844599239-39-1747845491054-49.png)
+![img](../img/JavawebAi/1747844599239-39-1747845491054-49.png)
 
 看到这里，大家就应该明白为什么可以完成自动配置了，原理就是在配置类中定义一个`@Bean`标识的方法，而Spring会自动调用配置类中使用`@Bean`标识的方法，并把方法的返回值注册到IOC容器中。
 
@@ -1649,7 +1649,7 @@ public class AutoConfigurationTests {
 
 执行testHeaderParser()测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747844695441-64-1747845491054-51.png)
+![img](../img/JavawebAi/1747844695441-64-1747845491054-51.png)
 
 > 因为 `io.jsonwebtoken.Jwts` 字节码文件在启动SpringBoot程序时已存在，所以创建HeaderParser对象并注册到IOC容器中。
 
@@ -1671,7 +1671,7 @@ public class HeaderConfig {
 
 执行testHeaderParser()测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747844722754-67-1747845491054-52.png)
+![img](../img/JavawebAi/1747844722754-67-1747845491054-52.png)
 
 SpringBoot在调用@Bean标识的headerParser()前，IOC容器中是没有HeaderParser类型的bean，所以HeaderParser对象正常创建，并注册到IOC容器中。
 
@@ -1693,7 +1693,7 @@ public class HeaderConfig {
 
 执行testHeaderParser()测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747844722754-68-1747845491054-53.png)
+![img](../img/JavawebAi/1747844722754-68-1747845491054-53.png)
 
 - **`@ConditionalOnProperty`****注解（这个注解和配置文件当中配置的属性有关系）**
 
@@ -1724,7 +1724,7 @@ public class HeaderConfig {
 
 执行testHeaderParser()测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747844722755-69-1747845491054-54.png)
+![img](../img/JavawebAi/1747844722755-69-1747845491054-54.png)
 
 修改`@ConditionalOnProperty`注解：  havingValue的值修改为"itheima2"
 
@@ -1738,17 +1738,17 @@ public HeaderParser headerParser(){
 
 再次执行testHeaderParser()测试方法：
 
-![img](D:/Typora/img/JavawebAi/1747844722755-70-1747845491054-57.png)
+![img](../img/JavawebAi/1747844722755-70-1747845491054-57.png)
 
 > 因为 `application.yml` 配置文件中，不存在： name:  itheima2，所以HeaderParser对象在IOC容器中不存在
 
 我们再回头看看之前讲解SpringBoot源码时提到的一个配置类：`GsonAutoConfiguration`
 
-![img](D:/Typora/img/JavawebAi/1747844722755-71-1747845491054-55.png)
+![img](../img/JavawebAi/1747844722755-71-1747845491054-55.png)
 
 最后再给大家梳理一下自动配置原理：
 
-![img](D:/Typora/img/JavawebAi/1747844722755-72-1747845491054-56.png)
+![img](../img/JavawebAi/1747844722755-72-1747845491054-56.png)
 
 > 自动配置的核心就在@SpringBootApplication注解上，SpringBootApplication这个注解底层包含了3个注解，分别是：
 >
@@ -1768,7 +1768,7 @@ public HeaderParser headerParser(){
 
 而在springboot中，官方提供的起步依赖 或 第三方提供的起步依赖，基本都会包含两个模块，如下所示：
 
-![img](D:/Typora/img/JavawebAi/1747844937904-85-1747845491054-58.png)
+![img](../img/JavawebAi/1747844937904-85-1747845491054-58.png)
 
 其中，`spring-boot-starter`  或  `xxx-spring-boot-starter` 这个模块主要是依赖管理的功能。 而 `spring-boot-autoconfigure` 或 `xxxx-spring-boot-autoconfigure` 主要是起到自动配置的作用，自动配置的核心代码就在这个模块中编写。
 
@@ -1778,7 +1778,7 @@ public HeaderParser headerParser(){
 
 而自动配置模块的核心，就是编写自动配置的核心代码，然后将自动配置的核心类，配置在核心的配置文件 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 中。 配置如下：
 
-![img](D:/Typora/img/JavawebAi/1747844959140-88-1747845491054-59.png)
+![img](../img/JavawebAi/1747844959140-88-1747845491054-59.png)
 
 > SpringBoot官方的自动配置依赖 `spring-boot-autoconfiure` 中就提供了配置类，并且也提供了springboot会自动读取的配置文件。当SpringBoot项目启动时，会读取到`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`配置文件中的配置类并加载配置类，生成相关bean对象注册到IOC容器中。
 >
@@ -1815,7 +1815,7 @@ public HeaderParser headerParser(){
 
 分模块设计我们在进行项目设计阶段，就可以将一个大的项目拆分成若干个模块，每一个模块都是独立的。
 
-![img](D:/Typora/img/JavawebAi/1747846198003-119.png)
+![img](../img/JavawebAi/1747846198003-119.png)
 
 比如我们可以将商品的相关功能放在商品模块当中，搜索的相关业务功能我都封装在搜索模块当中，还有像购物车模块、订单模块。而为了组件的复用，我们也可以将项目当中的实体类、工具类以及我们定义的通用的组件都单独的抽取到一个模块当中。
 
@@ -1833,7 +1833,7 @@ public HeaderParser headerParser(){
 2. 策略二：按层拆分，比如：公共组件、实体类、控制层、业务层、数据访问层。
 3. 策略三：按照功能模块 + 层拆分。
 
-![img](D:/Typora/img/JavawebAi/1747846366288-122.png)
+![img](../img/JavawebAi/1747846366288-122.png)
 
 #### 5.3.1.2 实践
 
@@ -1854,7 +1854,7 @@ public HeaderParser headerParser(){
 	- 将utils包下的工具类，抽取到一个maven模块中 `tlias-utils`
 	- 其他的业务代码，放在`tlias-web-management`这个模块中，在该模块中需要用到实体类pojo、工具类utils，直接引入对应的依赖即可。
 
-![img](D:/Typora/img/JavawebAi/1747912037172-1.png)
+![img](../img/JavawebAi/1747912037172-1.png)
 
 > **注意：分模块开发需要先针对模块功能进行设计，再进行编码。不会先将工程开发完毕，然后进行拆分。**
 >
@@ -1870,7 +1870,7 @@ public HeaderParser headerParser(){
 
 在案例项目分模块开发之后啊，我们会看到 `tlias-pojo`、`tlias-utils`、`tlias-web-management` 中都引入了一个依赖 `lombok` 的依赖。我们在三个模块中分别配置了一次。
 
-![img](D:/Typora/img/JavawebAi/1747915215939-4.png)
+![img](../img/JavawebAi/1747915215939-4.png)
 
 如果是做一个大型的项目，这三个模块当中重复的依赖可能会很多很多。如果每一个 Maven 模块里面，我们都来单独的配置一次，功能虽然能实现，但是配置是比较 **繁琐** 的 。
 
@@ -1880,7 +1880,7 @@ public HeaderParser headerParser(){
 
 我们可以再创建一个父工程 tlias-parent ，然后让上述的三个模块 tlias-pojo、tlias-utils、tlias-web-management 都来继承这个父工程 。 然后再将各个模块中都共有的依赖，都提取到父工程 tlias-parent中进行配置，只要子工程继承了父工程，依赖它也会继承下来，这样就无需在各个子工程中进行配置了。
 
-![img](D:/Typora/img/JavawebAi/1747915215940-5.png)
+![img](../img/JavawebAi/1747915215940-5.png)
 
 - 概念：继承描述的是两个工程间的关系，与java中的继承相似，子工程可以继承父工程中的配置信息，常见于依赖关系的继承。
 - 作用：简化依赖配置、统一管理依赖
@@ -1907,17 +1907,17 @@ public HeaderParser headerParser(){
 
 那此时，大家可以想一下，Java虽然不支持多继承，但是可以支持多重继承，比如：A 继承 B， B 继承C。 那在Maven中也是支持多重继承的，所以呢，我们就可以让 我们自己创建的三个模块，都继承 `tlias-parent`，而 `tlias-parent` 再继承 `spring-boot-starter-parent`，就可以了。 具体结构如下：
 
-![img](D:/Typora/img/JavawebAi/1747915283383-19.png)
+![img](../img/JavawebAi/1747915283383-19.png)
 
 ##### 5.3.2.1.2 实现
 
 **1). 创建maven模块** **`tlias-parent`** **，该工程为父工程，设置打包方式pom(默认jar)。**
 
-![img](D:/Typora/img/JavawebAi/1747915283383-20.png)
+![img](../img/JavawebAi/1747915283383-20.png)
 
 工程结构如下（src目录不需要，直接删除）：
 
-![img](D:/Typora/img/JavawebAi/1747915283383-21.png)
+![img](../img/JavawebAi/1747915283383-21.png)
 
 父工程`tlias-parent`的 `pom.xml` 文件配置如下：
 
@@ -2055,7 +2055,7 @@ public HeaderParser headerParser(){
 
 而由于是一个项目中的多个模块，那多个模块中，我们要使用的同一个依赖的版本要一致，这样便于项目依赖的统一管理。比如：这个jwt依赖，我们都使用的是 0.9.1 这个版本。
 
-![img](D:/Typora/img/JavawebAi/1747915788752-28.png)
+![img](../img/JavawebAi/1747915788752-28.png)
 
 那假如说，我们项目要升级，要使用到jwt最新版本 0.9.2 中的一个新功能，那此时需要将依赖的版本升级到0.9.2，那此时该怎么做呢 ？
 
@@ -2185,7 +2185,7 @@ public HeaderParser headerParser(){
 
 我们也可以通过自定义属性及属性引用的形式，在父工程中将依赖的版本号进行集中管理维护。 
 
-![img](D:/Typora/img/JavawebAi/1747924687917-31.png)
+![img](../img/JavawebAi/1747924687917-31.png)
 
 具体语法为：
 
@@ -2303,7 +2303,7 @@ public HeaderParser headerParser(){
 
 分模块设计与开发之后啊，我们的项目被拆分为多个模块，而模块之间的关系，可能错综复杂。 那就比如我们当前的案例项目，结构如下（相对还是比较简单的）：
 
-![img](D:/Typora/img/JavawebAi/1747925627932-34.png)
+![img](../img/JavawebAi/1747925627932-34.png)
 
 此时，`tlias-web-management` 模块的父工程是 `tlias-parent`，该模块又依赖了 `tlias-pojo`、`tlias-utils` 模块。 那此时，我们要想将 `tlias-web-management` 模块打包，是比较繁琐的。因为在进行项目打包时，maven会从本地仓库中来查找 `tlias-parent` 父工程，以及它所依赖的模块 `tlias-pojo`、`tlias-utils`，而本地仓库目前是没有这几个依赖的。
 
@@ -2313,7 +2313,7 @@ public HeaderParser headerParser(){
 
 ##### 5.3.2.2.1 介绍
 
-![img](D:/Typora/img/JavawebAi/1747926551156-37.png)
+![img](../img/JavawebAi/1747926551156-37.png)
 
 - **聚合：**将多个模块组织成一个整体，同时进行项目的构建。
 - **聚合工程：**一个不具有业务功能的“空”工程（有且仅有一个pom文件） 【PS：一般来说，继承关系中的父工程与聚合关系中的聚合工程是同一个】
@@ -2334,7 +2334,7 @@ public HeaderParser headerParser(){
 
 **测试：**执行在聚合工程 tlias-parent 中执行 package 打包指令
 
-![img](D:/Typora/img/JavawebAi/1747926791436-40.png)
+![img](../img/JavawebAi/1747926791436-40.png)
 
 那 `tlias-parent` 中所聚合的其他模块全部都会执行 package 指令，这就是通过聚合实现项目的一键构建（一键清理clean、一键编译compile、一键测试test、一键打包package、一键安装install等）。
 
@@ -2389,7 +2389,7 @@ public HeaderParser headerParser(){
 
 私服已经搭建好了，已经启动起来了，我们可以访问私服测试：http://localhost:8081。
 
-![img](D:/Typora/img/JavawebAi/1747927178524-50.png)
+![img](../img/JavawebAi/1747927178524-50.png)
 
 私服准备好了之后，我们要做如下几步配置：
 
@@ -2461,13 +2461,13 @@ public HeaderParser headerParser(){
 
 配置完成之后，我们就可以在`tlias-parent`中执行**deploy**生命周期，将项目发布到私服仓库中。 
 
-![img](D:/Typora/img/JavawebAi/1747927178525-51.png)
+![img](../img/JavawebAi/1747927178525-51.png)
 
 通过日志，我们可以看到，这几个模块打的jar包确实已经上传到了私服仓库中（由于当前我们的项目是SNAPSHOT版本，所以jar包是上传到了snapshot仓库中）。
 
 那接下来，我们再来打开私服来看一下：
 
-![img](D:/Typora/img/JavawebAi/1747927178525-52.png)
+![img](../img/JavawebAi/1747927178525-52.png)
 
 我们看到，我们项目中的这几个模块，在私服中都有了。 那接下来，当其他项目组的开发人员在项目中，就可以直接通过依赖的坐标，就可以完成引入对应的依赖，此时本地仓库没有，就会自动从私服仓库中下载。
 
@@ -2635,7 +2635,7 @@ let 对象名 = {
 
 浏览器控制台结果如下：
 
-![img](D:/Typora/img/JavawebAi/1747979735765-1.png)
+![img](../img/JavawebAi/1747979735765-1.png)
 
 其中，上述函数定义的语法可以简化成如下格式：
 
@@ -2672,7 +2672,7 @@ JSON对象：**J**ava**S**cript **O**bject **N**otation，JavaScript对象标记
 
 而由于语法简单，层级结构鲜明，现多用于作为数据载体，在网络中进行数据传输。
 
-![img](D:/Typora/img/JavawebAi/1747979956817-4.png)
+![img](../img/JavawebAi/1747979956817-4.png)
 
 代码演示:
 
@@ -2709,7 +2709,7 @@ API说明：
 
 例如：对于我们所说的百度注册页面，我们给用户名输入框的失去焦点事件绑定函数，当我们用户输入完内容，在标签外点击了鼠标，对于用户名输入框来说，失去焦点，然后执行绑定的函数，函数进行用户名内容的校验等操作。
 
-![img](D:/Typora/img/JavawebAi/1747981329130-7.png)
+![img](../img/JavawebAi/1747981329130-7.png)
 
 JS事件是JS非常重要的一部分，接下来我们进行事件的学习。那么我们对于JavaScript事件需要学习哪些内容呢？我们得知道有哪些常用事件，然后我们得学会如何给事件绑定函数。
 
@@ -2825,7 +2825,7 @@ JS事件监听的语法:
 
 **效果：**
 
-![img](D:/Typora/img/JavawebAi/1748218247643-2.gif)
+![img](../img/JavawebAi/1748218247643-2.gif)
 
 这个功能，我们就可以直接基于通义零码来帮我们实现了。
 
@@ -3176,7 +3176,7 @@ JS事件监听的语法:
 
 上面案例中使用到了事件 `click`、`mouseenter`、`mouseleave`，那都有哪些事件类型供我们使用呢？下面就给大家列举一些比较常用的事件属性: 
 
-![img](D:/Typora/img/JavawebAi/1748218247587-1.png)
+![img](../img/JavawebAi/1748218247587-1.png)
 
 示例演示：
 
@@ -3281,7 +3281,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 渐进式中的渐进呢，字面意思就是 "循序渐进"。Vue生态中的语法呢是非常多的，比如声明式渲染、组件系统、客户端路由（VueRouter）、状态管理（Vuex、Pinia）、构建工具（Webpack、Vite）等等。
 
-![img](D:/Typora/img/JavawebAi/1748218676957-7.png)
+![img](../img/JavawebAi/1748218676957-7.png)
 
 所谓渐进，指的是我们使用Vue框架呢，我们不需要把所有的组件、语法全部学习完毕才可以使用Vue。 而是，我们学习一点就可以使用一点了，比如：
 
@@ -3321,11 +3321,11 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 - 创建Vue程序的应用实例，控制视图的元素
 - 准备元素（div），交给Vue控制
 
-![img](D:/Typora/img/JavawebAi/1748220122701-10.png)
+![img](../img/JavawebAi/1748220122701-10.png)
 
 这是三步准备工作，是我们使用Vue时，都需要做的，是固定步骤。 这样我们就搭建好了一个基本的Vue的结构了。
 
-![image-20250526084623233](D:/Typora/img/JavawebAi/image-20250526084623233.png)
+![image-20250526084623233](../img/JavawebAi/image-20250526084623233.png)
 
 > 在上述入门程序编写时，需要注意这么几点：
 >
@@ -3416,7 +3416,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 通过浏览器的开发者工具，我们可以看到如果使用 `v-if` 指令来渲染展示，确实是根据条件判断，是否渲染这个元素节点，条件成立才会渲染。查看结果如下：
 
-![img](D:/Typora/img/JavawebAi/1748222164544-13.png)
+![img](../img/JavawebAi/1748222164544-13.png)
 
 **v-show：**
 
@@ -3439,7 +3439,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 通过浏览器的开发者工具，我们可以看到如果使用 `v-show` 指令来渲染展示，所有元素都会渲染，只不过是通过控制display这个css样式，来决定元素是展示还是隐藏。查看结果如下：
 
-![img](D:/Typora/img/JavawebAi/1748222164546-14.png)
+![img](../img/JavawebAi/1748222164546-14.png)
 
 #### v-model
 
@@ -3447,7 +3447,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 - 语法：`v-model="变量名"`
 - 这里的双向数据绑定，是指 Vue中的数据变化，会影响视图中的数据展示 。 视图中的输入的数据变化，也会影响Vue的数据模型 。
 
-![img](D:/Typora/img/JavawebAi/1748222164546-15.png)
+![img](../img/JavawebAi/1748222164546-15.png)
 
 **注意：v-model 中绑定的变量，必须在data中定义。**
 
@@ -3466,7 +3466,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 这里的handle函数，就需要在Vue应用实例创建的时候创建出来，在methods定义。
 
-![img](D:/Typora/img/JavawebAi/1748222921317-22.png)
+![img](../img/JavawebAi/1748222921317-22.png)
 
 > methods属性与data方法平级，methods里面专门用来定义方法
 
@@ -3487,13 +3487,13 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 - **同步请求**发送过程如下图所示：
 
-![img](D:/Typora/img/JavawebAi/1748223353583-25.png)
+![img](../img/JavawebAi/1748223353583-25.png)
 
 浏览器页面在发送请求给服务器，在服务器处理请求的过程中，浏览器页面不能做其他的操作。只能等到服务器响应结束后才能，浏览器页面才能继续做其他的操 作。 
 
 - **异步请求**发送过程如下图所示：
 
-![img](D:/Typora/img/JavawebAi/1748223353584-26.png)
+![img](../img/JavawebAi/1748223353584-26.png)
 
  浏览器页面发送请求给服务器，在服务器处理请求的过程中，浏览器页面还可以做其他的操作。 
 
@@ -3501,7 +3501,7 @@ Vue（读音 /vjuː /, 类似于 view），是一款用于**构建用户界面**
 
 使用原生的Ajax请求的代码编写起来还是比较繁琐的，所以接下来我们学习一门更加简单的发送Ajax请求的技术Axios 。Axios是对原生的AJAX进行封装，简化书写。Axios官网是：`https://www.axios-http.cn`
 
-![img](D:/Typora/img/JavawebAi/1748223380563-31.png)
+![img](../img/JavawebAi/1748223380563-31.png)
 
 1. #### 入门程序
 
@@ -3635,7 +3635,7 @@ vue的生命周期包含8个阶段：每触发一个生命周期事件，会自�
 
 下图是 Vue 官网提供的从创建 Vue 到效果 Vue 对象的整个过程及各个阶段对应的钩子函数：
 
-![img](D:/Typora/img/JavawebAi/1748226423599-34.png)
+![img](../img/JavawebAi/1748226423599-34.png)
 
 其中我们需要重点关注的是mounted，其他的我们了解即可。
 
@@ -3647,7 +3647,7 @@ mounted：挂载完成，Vue初始化成功，HTML页面渲染成功。**以后�
 
 ## 7.1 Vue工程化
 
-![img](D:/Typora/img/JavawebAi/1748227785295-37.png)
+![img](../img/JavawebAi/1748227785295-37.png)
 
 1. ### Vue项目创建
 
@@ -3655,7 +3655,7 @@ mounted：挂载完成，Vue初始化成功，HTML页面渲染成功。**以后�
 
 创建一个工程化的Vue项目，执行命令：`npm create vue``@3.3.4`
 
-![img](D:/Typora/img/JavawebAi/1748391880508-1.png)
+![img](../img/JavawebAi/1748391880508-1.png)
 
 **详细步骤说明：**
 
@@ -3670,17 +3670,17 @@ mounted：挂载完成，Vue初始化成功，HTML页面渲染成功。**以后�
 
 > **提示：**执行上述指令，将会安装并执行 create-vue，它是 Vue 官方的项目脚手架工具
 
-![img](D:/Typora/img/JavawebAi/1748392080991-4.png)
+![img](../img/JavawebAi/1748392080991-4.png)
 
 ### 7.1.1 Vue项目开发流程
 
 如下图：
 
-![img](D:/Typora/img/JavawebAi/1748392239963-7.png)
+![img](../img/JavawebAi/1748392239963-7.png)
 
 其中`*.vue`是Vue项目中的组件文件，在Vue项目中也称为单文件组件（[SFC](https://cn.vuejs.org/guide/scaling-up/sfc.html)，Single-File Components）。Vue 的单文件组件会将一个组件的逻辑 (JS)，模板 (HTML) 和样式 (CSS) 封装在同一个文件里（`*.vue`） 
 
-![img](D:/Typora/img/JavawebAi/1748392239963-8.png)
+![img](../img/JavawebAi/1748392239963-8.png)
 
 ### 7.1.2 API风格
 
@@ -3754,7 +3754,7 @@ export default{
 
 最终实现效果：
 
-![img](D:/Typora/img/JavawebAi/1748392927140-13.png)
+![img](../img/JavawebAi/1748392927140-13.png)
 
 **代码实现如下：**
 
@@ -3905,11 +3905,11 @@ import UserList from './views/user/UserList.vue'
 
 最终展示形式如下：
 
-![img](D:/Typora/img/JavawebAi/1748395207318-16.png)
+![img](../img/JavawebAi/1748395207318-16.png)
 
 ## 7.2 ElementPlus
 
-![img](D:/Typora/img/JavawebAi/1748395270200-19.png)
+![img](../img/JavawebAi/1748395270200-19.png)
 
 ElementPlus的学习方式和我们之前的学习方式不太一样，对于ElementPlus，我们作为一个后台开发者，只需要**学会如何从 ElementPlus 的官网拷贝组件到我们自己的页面中，并且做一些修改即可**。 我们主要学习的是ElementPlus中提供的常用组件，至于其他组件同学们可以通过我们这几个组件的学习掌握到ElementPlus的学习技巧，然后课后自行学习。
 
@@ -3927,7 +3927,7 @@ npm install element-plus@2.4.4 --save
 
 1. 启动前端项目，访问该项目
 
-![img](D:/Typora/img/JavawebAi/1752123048521-5.png)
+![img](../img/JavawebAi/1752123048521-5.png)
 
 如果没有反应就双击package.json文件 然后点项目右上角的更多 点开`npm脚本`
 
@@ -3935,11 +3935,11 @@ npm install element-plus@2.4.4 --save
 
 在提供的基础工程中，最基本的页面布局，已经准备好了。 我们通过页面原型可以看到页面的布局如下：
 
-![img](D:/Typora/img/JavawebAi/1752125295421-8.png)
+![img](../img/JavawebAi/1752125295421-8.png)
 
 其实要实现这个页面布局，我们可以借助于 `ElementPlus` 中提供的 container 容器布局。
 
-![img](D:/Typora/img/JavawebAi/1752125295422-9.png)
+![img](../img/JavawebAi/1752125295422-9.png)
 
 Container布局容器，用于布局的容器组件，方便快速搭建页面的基本结构：
 
@@ -3959,20 +3959,20 @@ Container布局容器，用于布局的容器组件，方便快速搭建页面�
 
 1. ### 介绍
 
-![img](D:/Typora/img/JavawebAi/1752129675076-14.png)
+![img](../img/JavawebAi/1752129675076-14.png)
 
 - Vue Router：Vue的官方路由。 为Vue提供富有表现力、可配置的、方便的路由。
 - Vue中的路由，主要定义的是路径与组件之间的对应关系。
 
 比如，我们打开一个网站，点击左侧菜单，地址栏的地址发生变化。 地址栏地址一旦发生变化，在主区域显示对应的页面组件。 
 
-![img](D:/Typora/img/JavawebAi/1752129675076-15.png)
+![img](../img/JavawebAi/1752129675076-15.png)
 
-![img](D:/Typora/img/JavawebAi/1752129675077-16.png)
+![img](../img/JavawebAi/1752129675077-16.png)
 
 VueRouter主要由以下三个部分组成，如下所示：
 
-![img](D:/Typora/img/JavawebAi/1752129675077-17.png)
+![img](../img/JavawebAi/1752129675077-17.png)
 
 - `VueRouter`：路由器类，根据路由请求在路由视图中动态渲染选中的组件
 - `<router-link>`：请求链接组件，浏览器会解析成<a>
@@ -4022,7 +4022,7 @@ export default router
 
 具体的执行访问流程如下:
 
-![img](D:/Typora/img/JavawebAi/1752130920471-26.png)
+![img](../img/JavawebAi/1752130920471-26.png)
 
 1. 当点击左侧菜单栏的员工管理菜单时，最终地址栏会访问路径 `/emp `。
 2. 此时VueRouter，会自动的到所配置的路由表（`router/index.js`）中，查找与该路径对应的组件，并展示在路由展示组件`<router-view>` 对应的位置中。

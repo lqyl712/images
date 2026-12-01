@@ -32,11 +32,11 @@ public void testGetAge(){
 
 - 测试通过显示绿色
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-25-1747187079294-81-1747193986746-3-1747194990286-1-1747216139383-13-1747220817873-77.png)
+![img](../img/JavawebAi/1747183994142-25-1747187079294-81-1747193986746-3-1747194990286-1-1747216139383-13-1747220817873-77.png)
 
 - 测试失败显示红色
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994140-1-1747187079294-80-1747193986747-6-1747194990287-2-1747216139383-14-1747220817874-80.png)
+![img](../img/JavawebAi/1747183994140-1-1747187079294-80-1747193986747-6-1747194990287-2-1747216139383-14-1747220817874-80.png)
 
 > **注意：**
 >
@@ -89,7 +89,7 @@ public class UserServiceTest {
 
 1. 测试结果输出：
 
-	![img](https://gitee.com/qy712/note/raw/master/images/1747183994140-2-1747187079294-82-1747193986747-5-1747194990287-4-1747216139383-16-1747220817874-79.png)
+	![img](../img/JavawebAi/1747183994140-2-1747187079294-82-1747193986747-5-1747194990287-4-1747216139383-16-1747220817874-79.png)
 
 1. ### 常见注解
 
@@ -147,7 +147,7 @@ public class UserServiceTest {
 
 输出结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994140-3-1747187079294-83-1747193986747-4-1747194990287-3-1747216139383-15-1747220817874-78.png)
+![img](../img/JavawebAi/1747183994140-3-1747187079294-83-1747193986747-4-1747194990287-3-1747216139383-15-1747220817874-78.png)
 
 演示 `@ParameterizedTest  `，`@ValueSource` ，`@DisplayName` 注解：
 
@@ -187,7 +187,7 @@ public class UserServiceTest {
 
 输出结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994140-4-1747187079295-84-1747193986748-7-1747194990287-5-1747216139383-17-1747220817874-83.png)
+![img](../img/JavawebAi/1747183994140-4-1747187079295-84-1747193986748-7-1747194990287-5-1747216139383-17-1747220817874-83.png)
 
 > 思考: 在maven项目中，test目录存放单元测试的代码，是否可以在main目录中编写单元测试呢 ？ 
 >
@@ -199,7 +199,7 @@ public class UserServiceTest {
 
 可以在pom.xml中配置 `<scope></scope>` 属性来控制依赖范围。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-5-1747187079295-86-1747193986748-8-1747194990287-6-1747216139383-18-1747220817874-81.png)
+![img](../img/JavawebAi/1747183994141-5-1747187079295-86-1747193986748-8-1747194990287-6-1747216139383-18-1747220817874-81.png)
 
 scope的取值常见的如下：
 
@@ -212,12 +212,12 @@ scope的取值常见的如下：
 
 ## 1.3 Maven常见问题
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-6-1747187079295-85-1747193986748-9-1747194990287-7-1747216139383-19-1747220817874-84.png)
+![img](../img/JavawebAi/1747183994141-6-1747187079295-85-1747193986748-9-1747194990287-7-1747216139383-19-1747220817874-84.png)
 
 - **问题现象：**Maven项目中添加的依赖，未正确下载，造成右侧Maven面板中的依赖报红，再次reload重新加载也不会再下载。
 - **产生原因：**由于网络原因，依赖没有下载完整导致的，在maven仓库中生成了**xxx.lastUpdated**文件，该文件不删除，不会再重新下载。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-7-1747187079295-87-1747193986748-10-1747194990287-8-1747216139383-20-1747220817874-82.png)
+![img](../img/JavawebAi/1747183994141-7-1747187079295-87-1747193986748-10-1747194990287-8-1747216139383-20-1747220817874-82.png)
 
 **解决方案：**
 
@@ -227,7 +227,7 @@ scope的取值常见的如下：
 
 为了使大家能够方便的解决这个问题，大家可以将资料中提供的 del.bat 批处理脚本，拷贝到maven的安装目录下。 双击这个文件，就可以递归删除该目录下所有的 xxx.lastUpdated 文件。 放置目录如下所示：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-8-1747187079295-88-1747193986748-11-1747194990287-10-1747216139383-21-1747220817874-88.png)
+![img](../img/JavawebAi/1747183994141-8-1747187079295-88-1747193986748-11-1747194990287-10-1747216139383-21-1747220817874-88.png)
 
 - **附件（上述提到的del.bat批处理文件， 也可以直接点此下载）：**
 
@@ -263,17 +263,17 @@ scope的取值常见的如下：
 
 基于Spring官方骨架，创建SpringBoot工程。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-9-1747187079295-89-1747193986748-12-1747194990287-9-1747216139383-22-1747220817874-85.png)
+![img](../img/JavawebAi/1747183994141-9-1747187079295-89-1747193986748-12-1747194990287-9-1747216139383-22-1747220817874-85.png)
 
 基本信息描述完毕之后，勾选web开发相关依赖。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-10-1747187079295-90-1747193986748-14-1747194990288-11-1747216139383-23-1747220817874-87.png)
+![img](../img/JavawebAi/1747183994141-10-1747187079295-90-1747193986748-14-1747194990288-11-1747216139383-23-1747220817874-87.png)
 
 SpringBoot官方提供的脚手架，里面只能够选择SpringBoot的几个最新的版本，如果要选择其他相对低一点的版本，可以在springboot项目创建完毕之后，修改项目的pom.xml文件中的版本号。
 
 点击Create之后，就会联网创建这个SpringBoot工程，创建好之后，结构如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-11-1747187079295-92-1747193986748-16-1747194990288-12-1747216139383-24-1747220817874-86.png)
+![img](../img/JavawebAi/1747183994141-11-1747187079295-92-1747193986748-16-1747194990288-12-1747216139383-24-1747220817874-86.png)
 
 **注意：在联网创建过程中，会下载相关资源(请耐心等待)**
 
@@ -281,7 +281,7 @@ SpringBoot官方提供的脚手架，里面只能够选择SpringBoot的几个最
 
 在`com.itheima`这个包下新建一个类：`HelloController`
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-12-1747187079295-91-1747193986748-13-1747194990288-14-1747216139383-25-1747220817874-91.png)
+![img](../img/JavawebAi/1747183994141-12-1747187079295-91-1747193986748-13-1747194990288-14-1747216139383-25-1747220817874-91.png)
 
 HelloController中的内容，具体如下：
 
@@ -307,21 +307,21 @@ public class HelloController {
 
 运行SpringBoot自动生成的引导类 (标识有`@SpringBootApplication`注解的类)
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994141-13-1747187079295-93-1747193986748-18-1747194990288-13-1747216139383-26-1747220817874-89.png)
+![img](../img/JavawebAi/1747183994141-13-1747187079295-93-1747193986748-18-1747194990288-13-1747216139383-26-1747220817874-89.png)
 
 打开浏览器，输入 `http://localhost:8080/hello?name=itheima`
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-14-1747187079295-94-1747193986748-15-1747194990288-15-1747216139383-27-1747220817874-92.png)
+![img](../img/JavawebAi/1747183994142-14-1747187079295-94-1747193986748-15-1747194990288-15-1747216139383-27-1747220817874-92.png)
 
 ### 2.1.2 常见问题
 
 大伙儿在下来联系的时候，联网基于spring的脚手架创建SpringBoot项目，偶尔可能会因为网内网络的原因，链接不上SpringBoot的脚手架网站，此时会出现如下现象：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-15-1747187079399-96-1747193986748-17-1747194990288-16-1747216139383-28-1747220817874-90.png)
+![img](../img/JavawebAi/1747183994142-15-1747187079399-96-1747193986748-17-1747194990288-16-1747216139383-28-1747220817874-90.png)
 
 此时可以使用阿里云提供的脚手架，网址为：https://start.aliyun.com
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-16-1747187079399-95-1747193986748-19-1747194990288-17-1747216139384-29-1747220817874-93.png)
+![img](../img/JavawebAi/1747183994142-16-1747187079399-95-1747193986748-19-1747194990288-17-1747216139384-29-1747220817874-93.png)
 
 然后按照项目创建的向导，一步一步的创建项目即可。
 
@@ -335,15 +335,15 @@ public class HelloController {
 
 **1). 为什么一个main方法就可以将Web应用启动了？**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-17-1747187079399-98-1747193986748-22-1747194990288-19-1747216139384-30-1747220817874-95.png)
+![img](../img/JavawebAi/1747183994142-17-1747187079399-98-1747193986748-22-1747194990288-19-1747216139384-30-1747220817874-95.png)
 
 因为我们在创建springboot项目的时候，选择了web开发的**起步依赖** `spring-boot-starter-web`。而`spring-boot-starter-web`依赖，又依赖了`spring-boot-starter-tomcat`，由于maven的依赖传递特性，那么在我们创建的springboot项目中也就已经有了tomcat的依赖，这个其实就是springboot中内嵌的tomcat。 
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-18-1747187079399-97-1747193986748-21-1747194990288-18-1747216139384-31-1747220817874-94.png)
+![img](../img/JavawebAi/1747183994142-18-1747187079399-97-1747193986748-21-1747194990288-18-1747216139384-31-1747220817874-94.png)
 
 而我们运行引导类中的main方法，其实启动的就是springboot中内嵌的Tomcat服务器。 而我们所开发的项目，也会自动的部署在该tomcat服务器中，并占用8080端口号 。 
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-19-1747187079399-99-1747193986748-20-1747194990288-20-1747216139384-32-1747220817874-105.png)
+![img](../img/JavawebAi/1747183994142-19-1747187079399-99-1747193986748-20-1747194990288-20-1747216139384-32-1747220817874-105.png)
 
 > **起步依赖：**
 >
@@ -362,7 +362,7 @@ public class HelloController {
 
 - **GET方式的请求协议：**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-20-1747187079399-100-1747193986748-23-1747194990288-23-1747216139384-33-1747220817874-98.png)
+![img](../img/JavawebAi/1747183994142-20-1747187079399-100-1747193986748-23-1747194990288-23-1747216139384-33-1747220817874-98.png)
 
 - **请求行**(以上图中红色部分) ：HTTP请求中的第一行数据。由：`请求方式`、`资源路径`、`协议/版本`组成（之间使用空格分隔）
 
@@ -403,7 +403,7 @@ public class HelloController {
 
 **POST方式的请求协议：**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-21-1747187079399-101-1747193986748-24-1747194990288-21-1747216139384-34-1747220817874-97.png)
+![img](../img/JavawebAi/1747183994142-21-1747187079399-101-1747193986748-24-1747194990288-21-1747216139384-34-1747220817874-97.png)
 
 - **请求行**(以上图中红色部分)：包含请求方式、资源路径、协议/版本
 	- 请求方式：POST
@@ -425,7 +425,7 @@ GET请求和POST请求的区别：
 
 Web服务器（Tomcat）对HTTP协议的请求数据进行解析，并进行了封装(HttpServletRequest)，并在调用Controller方法的时候传递给了该方法。这样，就使得程序员不必直接对协议进行操作，让Web开发更加便捷。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-22-1747187079399-102-1747193986748-26-1747194990288-26-1747216139384-35-1747220817874-96.png)
+![img](../img/JavawebAi/1747183994142-22-1747187079399-102-1747193986748-26-1747194990288-26-1747216139384-35-1747220817874-96.png)
 
 代码演示如下：
 
@@ -466,7 +466,7 @@ public class RequestController {
 
 最终输出内容如下所示：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-23-1747187079399-103-1747193986748-25-1747194990288-22-1747216139384-36-1747220817874-99.png)
+![img](../img/JavawebAi/1747183994142-23-1747187079399-103-1747193986748-25-1747194990288-22-1747216139384-36-1747220817874-99.png)
 
 ### 2.2.3 响应协议
 
@@ -474,7 +474,7 @@ public class RequestController {
 
 - 响应协议：服务器将数据以响应格式返回给浏览器。包括：**响应行 、响应头 、响应体**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747183994142-24-1747187079399-104-1747193986748-27-1747194990288-24-1747216139384-37-1747220817874-100.png)
+![img](../img/JavawebAi/1747183994142-24-1747187079399-104-1747193986748-27-1747194990288-24-1747216139384-37-1747220817874-100.png)
 
 - 响应行(以上图中红色部分)：响应数据的第一行。响应行由`协议及版本`、`响应状态码`、`状态码描述`组成
 
@@ -528,7 +528,7 @@ public class RequestController {
 
 Web服务器对HTTP协议的响应数据进行了封装(HttpServletResponse)，并在调用Controller方法的时候传递给了该方法。这样，就使得程序员不必直接对协议进行操作，让Web开发更加便捷。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747187079293-76-1747193986749-28-1747194990288-25-1747216139384-38-1747220817874-101.png)
+![img](../img/JavawebAi/1747187079293-76-1747193986749-28-1747194990288-25-1747216139384-38-1747220817874-101.png)
 
 代码演示：
 
@@ -570,7 +570,7 @@ public class ResponseController {
 
 浏览器访问测试：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747187079293-77-1747193986749-29-1747194990288-27-1747216139384-39-1747220817874-102.png)
+![img](../img/JavawebAi/1747187079293-77-1747193986749-29-1747194990288-27-1747216139384-39-1747220817874-102.png)
 
 > 响应状态码 和 响应头如果没有特殊要求的话，通常不手动设定。服务器会根据请求处理的逻辑，自动设置响应状态码和响应头。
 
@@ -671,7 +671,7 @@ public class UserController {
 
 **4).** **启动服务测试**，访问：http://localhost:8080/user.html
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747193986726-1-1747194990288-28-1747216139384-40-1747220817874-103.png)
+![img](../img/JavawebAi/1747193986726-1-1747194990288-28-1747216139384-40-1747220817874-103.png)
 
 ### 2.3.2 @ResponseBody
 
@@ -699,7 +699,7 @@ controller方法中的return的结果，怎么就可以响应给浏览器呢？
 
 上述案例的功能，我们虽然已经实现，但是呢，我们会发现案例中：解析文本文件中的数据，处理数据的逻辑代码，给页面响应的代码全部都堆积在一起了，全部都写在controller方法中了。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139381-6-1747220817874-104.png)
+![img](../img/JavawebAi/1747216139381-6-1747220817874-104.png)
 
 当前程序的这个业务逻辑还是比较简单的，如果业务逻辑再稍微复杂一点，我们会看到Controller方法的代码量就很大了。
 
@@ -721,7 +721,7 @@ controller方法中的return的结果，怎么就可以响应给浏览器呢？
 >
 > 这样就可以让类、接口、方法的复杂度更低，可读性更强，扩展性更好，也更利于后期的维护。
 
-![image-20250514172252916](https://gitee.com/qy712/note/raw/master/images/image-20250514172252916-1747220817740-76.png)
+![image-20250514172252916](../img/JavawebAi/image-20250514172252916-1747220817740-76.png)
 
 1. #### 代码拆分
 
@@ -856,7 +856,7 @@ public class UserDaoImpl implements UserDao {
 
 具体的请求调用流程：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139376-1-1747220817874-106.png)
+![img](../img/JavawebAi/1747216139376-1-1747220817874-106.png)
 
 > 三层架构的好处：
 >
@@ -968,11 +968,11 @@ public class UserController {
 }
 ```
 
-![image-20250514183124615](https://gitee.com/qy712/note/raw/master/images/image-20250514183124615.png)
+![image-20250514183124615](../img/JavawebAi/image-20250514183124615.png)
 
 启动服务，运行测试。 打开浏览器，地址栏直接访问：http://localhost:8080/user.html 。 依然正常访问，就说明入门程序完成了。 已经完成了层与层之间的解耦。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139376-2-1747220817875-110.png)
+![img](../img/JavawebAi/1747216139376-2-1747220817875-110.png)
 
 1. ### IOC详解
 
@@ -1048,7 +1048,7 @@ public class UserDaoImpl implements UserDao {
 - 前面声明bean的四大注解，要想生效，还需要被组件扫描注解 `@ComponentScan` 扫描。
 - 该注解虽然没有显式配置，但是实际上已经包含在了启动类声明注解 `@SpringBootApplication` 中，默认扫描的范围是启动类所在包及其子包。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139376-3-1747220817875-107.png)
+![img](../img/JavawebAi/1747216139376-3-1747220817875-107.png)
 
 所以，我们在项目开发中，只需要按照如上项目结构，将项目中的所有的业务类，都放在启动类所在包的子包中，就无需考虑组件扫描问题。
 
@@ -1136,11 +1136,11 @@ public class UserController {
 
 在下面的例子中，我们准备了两个UserService的实现类，并且都交给了IOC容器管理。 代码如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139376-4-1747220817875-109.png)
+![img](../img/JavawebAi/1747216139376-4-1747220817875-109.png)
 
 此时，我们启动项目会发现，控制台报错了：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747216139376-5-1747220817875-108.png)
+![img](../img/JavawebAi/1747216139376-5-1747220817875-108.png)
 
 出现错误的原因呢，是因为在Spring的容器中，UserService这个类型的bean存在两个，框架不知道具体要注入哪个bean使用，所以就报错了。
 
@@ -1191,7 +1191,7 @@ public class UserController {
 > - @Autowired 是spring框架提供的注解，而@Resource是JDK提供的注解
 > - @Autowired 默认是按照类型注入，而@Resource是按照名称注入
 
-![image-20250514185407832](https://gitee.com/qy712/note/raw/master/images/image-20250514185407832.png)
+![image-20250514185407832](../img/JavawebAi/image-20250514185407832.png)
 
 >  企业中习惯用一 spring推荐用二
 
@@ -1222,13 +1222,13 @@ public class UserController {
 
 **创建springboot工程，并导入 mybatis的起步依赖、mysql的驱动包、lombok。**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275539668-3.png)
+![img](../img/JavawebAi/1747275539668-3.png)
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275539666-1.png)
+![img](../img/JavawebAi/1747275539666-1.png)
 
 项目工程创建完成后，自动在pom.xml文件中，导入Mybatis依赖和MySQL驱动依赖。如下所示：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275539667-2.png)
+![img](../img/JavawebAi/1747275539667-2.png)
 
 **2). 数据准备：创建用户表user，并创建对应的实体类User。**
 
@@ -1265,7 +1265,7 @@ public class User {
 }
 ```
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275559275-10.png)
+![img](../img/JavawebAi/1747275559275-10.png)
 
 **3). 配置Mybatis**
 
@@ -1341,7 +1341,7 @@ class SpringbootMybatisQuickstartApplicationTests {
 
 运行结果：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275574821-13.png)
+![img](../img/JavawebAi/1747275574821-13.png)
 
 > 注意：测试类所在包，需要与引导类所在包相同。
 
@@ -1353,20 +1353,20 @@ class SpringbootMybatisQuickstartApplicationTests {
 
 默认我们在UserMapper接口上的 `@Select` 注解中编写SQL语句是没有提示的。如果想让idea给出提示，可以做如下配置：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275705575-16.png)
+![img](../img/JavawebAi/1747275705575-16.png)
 
 配置完成之后，发现SQL语句中的关键字有提示了，但还存在不识别表名(列名)的情况：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275705576-17.png)
+![img](../img/JavawebAi/1747275705576-17.png)
 
 - 产生原因：Idea和数据库没有建立连接，不识别表信息
 - 解决方案：在Idea中配置MySQL数据库连接
 
 按照如下方如下方式，来配置当前IDEA关联的MySQL数据库（必须要指定连接的是哪个数据库）。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275705576-18.png)
+![img](../img/JavawebAi/1747275705576-18.png)
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275705576-19.png)
+![img](../img/JavawebAi/1747275705576-19.png)
 
 在配置的时候指定连接那个数据库，如上图所示连接的就是mybatis数据库（自己的数据库名是什么就指定什么）。
 
@@ -1383,7 +1383,7 @@ mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
 
 打开上述开关之后，再次运行单元测试，就可以看到控制台输出的SQL语句是什么样子的。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275714848-28.png)
+![img](../img/JavawebAi/1747275714848-28.png)
 
 ### 2.5.3 JDBC VS MyBatis
 
@@ -1416,7 +1416,7 @@ public interface UserMapper {
 
 **1). Hikari（追光者） [默认的连接池]** 
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275726301-31.png)
+![img](../img/JavawebAi/1747275726301-31.png)
 
 从控制台输出的日志，我们也可以看出，springboot底层默认使用的数据库连接池就是 Hikari。
 
@@ -1452,7 +1452,7 @@ spring.datasource.druid.password=1234
 
 配置完毕之后，我们再次运行单元测试，大家会看到控制台输出的日志中，已经将连接池切换为了 Druid连接池。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275750873-34.png)
+![img](../img/JavawebAi/1747275750873-34.png)
 
 ### 2.5.5 增删改查操作
 
@@ -1501,7 +1501,7 @@ public void deleteById(Integer id);
 
 运行单元测试，结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275761756-37.png)
+![img](../img/JavawebAi/1747275761756-37.png)
 
 运行之后，我们发现，`#{...}` 占位符，其实最终被替换成了 ？占位符，生成的是预编译的SQL语句。【推荐】
 
@@ -1555,7 +1555,7 @@ public void testInsert(){
 
 运行结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275792350-40.png)
+![img](../img/JavawebAi/1747275792350-40.png)
 
 1. ##### 修改
 
@@ -1590,7 +1590,7 @@ public void testUpdate(){
 
 运行结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275799735-43.png)
+![img](../img/JavawebAi/1747275799735-43.png)
 
 1. ##### 查询
 
@@ -1622,11 +1622,11 @@ public void testFindByUsernameAndPassword(){
 
 运行结果如下：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275811329-46.png)
+![img](../img/JavawebAi/1747275811329-46.png)
 
 > **说明：**基于官方骨架创建的springboot项目中，接口编译时会保留方法形参名，@Param注解可以省略 (#{形参名})。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275815286-49.png)
+![img](../img/JavawebAi/1747275815286-49.png)
 
 ### 2.5.6 XML映射配置
 
@@ -1645,7 +1645,7 @@ Mybatis的开发有两种方式：
 > 2. XML映射文件的namespace属性为Mapper接口全限定名一致
 > 3. XML映射文件中sql语句的id与Mapper接口中的方法名一致，并保持返回类型一致。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275844727-52.png)
+![img](../img/JavawebAi/1747275844727-52.png)
 
 > <select>标签：就是用于编写select查询语句的。
 >
@@ -1656,9 +1656,9 @@ Mybatis的开发有两种方式：
 
 **第1步： 创建XML映射文件**
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275866015-55.png)
+![img](../img/JavawebAi/1747275866015-55.png)
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275866015-56.png)
+![img](../img/JavawebAi/1747275866015-56.png)
 
 **第2步：编写XML映射文件**
 
@@ -1709,7 +1709,7 @@ resultType 属性的值，与查询返回的单条记录封装的类型一致。
 
 运行测试类，执行结果：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275873720-61.png)
+![img](../img/JavawebAi/1747275873720-61.png)
 
 **注意：一个接口方法对应的SQL语句，要么使用注解配置，要么使用XML配置，切不可同时配置。**
 
@@ -1719,11 +1719,11 @@ MybatisX是一款基于IDEA的快速开发Mybatis的插件，为效率而生。
 
 MybatisX的安装：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275887610-64.png)
+![img](../img/JavawebAi/1747275887610-64.png)
 
 可以通过MybatisX快速定位：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275887611-65.png)
+![img](../img/JavawebAi/1747275887611-65.png)
 
 MybatisX的使用在后续学习中会继续分享。
 
@@ -1731,7 +1731,7 @@ MybatisX的使用在后续学习中会继续分享。
 
 官方说明：https://mybatis.net.cn/getting-started.html。下面是官方说明:
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275887611-66.png)
+![img](../img/JavawebAi/1747275887611-66.png)
 
 > **结论：**使用Mybatis的注解，主要是来完成一些简单的增删改查功能。如果需要实现复杂的SQL功能，建议使用XML来配置映射语句。
 
@@ -1752,15 +1752,15 @@ mybatis.mapper-locations=classpath:mapper/*.xml
 
 前面我们一直使用springboot项目创建完毕后自带的`application.properties`进行属性的配置，而如果在项目中，我们需要配置大量的属性，采用properties配置文件这种 `key=value` 的配置形式，就会显得配置文件的层级结构不清晰，也比较臃肿。
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275893904-73.png)
+![img](../img/JavawebAi/1747275893904-73.png)
 
 那其实呢，在springboot项目当中是支持多种配置方式的，除了支持properties配置文件以外，还支持另外一种类型的配置文件，就是我们接下来要讲解的yml格式的配置文件。yml格式配置文件名字为：`application.yaml` , `application.yml` 这两个配置文件的后缀名虽然不一样，但是里面配置的内容形式都是一模一样的。
 
 我们可以来对比一下，采用 `application.properties` 和 `application.yml` 来配置同一段信息(数据库连接信息)，两者之间的配置对比：
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275899527-76.png)
+![img](../img/JavawebAi/1747275899527-76.png)
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275899527-77.png)
+![img](../img/JavawebAi/1747275899527-77.png)
 
 >  在项目开发中，我们推荐使用application.yml配置文件来配置信息，简洁、明了、以数据为中心。
 
@@ -1774,7 +1774,7 @@ mybatis.mapper-locations=classpath:mapper/*.xml
 - 缩进的空格数目不重要，只要相同层级的元素左侧对齐即可
 - `#`表示注释，从这个字符一直到行尾，都会被解析器忽略
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275906387-82.png)
+![img](../img/JavawebAi/1747275906387-82.png)
 
 了解完yml格式配置文件的基本语法之后，接下来我们再来看下yml文件中常见的数据格式。在这里我们主要介绍最为常见的两类：
 
@@ -1812,11 +1812,11 @@ hobby:
 
 - 原有的 `application.properties` 配置文件
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275914369-85.png)
+![img](../img/JavawebAi/1747275914369-85.png)
 
 - 新建的 `application.`yml 配置文件
 
-![img](https://gitee.com/qy712/note/raw/master/images/1747275914369-86.png)
+![img](../img/JavawebAi/1747275914369-86.png)
 
 配置文件的内容如下：
 
@@ -1842,7 +1842,7 @@ mybatis:
 
 在上述测试中，我们发现部门的数据中，id、name两个属性是有值的，但是createTime、updateTime两个字段值并未成功封装，而数据库中是有对应的字段值的，这是为什么呢？ 
 
-![img](D:/Typora/img/JavawebAi/1747279340500-3.png)
+![img](../img/JavawebAi/1747279340500-3.png)
 
 原因如下： 
 
@@ -1870,11 +1870,11 @@ public List<Dept> findAll();
 
 - `@Results` 注解源码：
 
-![img](D:/Typora/img/JavawebAi/1747279340478-1.png)
+![img](../img/JavawebAi/1747279340478-1.png)
 
 - `@Result`源代码：
 
-![img](D:/Typora/img/JavawebAi/1747279340478-2.png)
+![img](../img/JavawebAi/1747279340478-2.png)
 
 **2). 起别名**
 
@@ -1961,7 +1961,7 @@ public Result delete(Integer id){
 
 前端传递的请求参数格式为json，内容如下：`{"name":"研发部"}`。这里，我们可以通过一个对象来接收，只需要保证对象中有name属性即可。
 
-![img](D:/Typora/img/JavawebAi/1747280762673-10.png)
+![img](../img/JavawebAi/1747280762673-10.png)
 
 ## 3.4 路径参数接收
 
@@ -1969,7 +1969,7 @@ public Result delete(Integer id){
 
 路径参数：通过请求URL直接传递参数，使用{…}来标识该路径参数，需要使用 **`@PathVariable`**获取路径参数。如下所示：
 
-![img](D:/Typora/img/JavawebAi/1747281033768-13.png)
+![img](../img/JavawebAi/1747281033768-13.png)
 
 如果路径参数名与controller方法形参名称一致，`@PathVariable`注解的value属性是可以省略的。
 
@@ -1979,7 +1979,7 @@ public Result delete(Integer id){
 
 那么这个时候，我们其实是可以把这个公共的路径 `/depts` 抽取到类上的，那在各个方法上，就可以省略了这个 `/depts` 路径。 代码如下：
 
-![img](D:/Typora/img/JavawebAi/1747281116990-16.png)
+![img](../img/JavawebAi/1747281116990-16.png)
 
 > 一个完整的请求路径，应该是类上的 @RequestMapping 的value属性 + 方法上的 @RequestMapping的value属性。
 
@@ -1989,7 +1989,7 @@ public Result delete(Integer id){
 
 ### 3.6.1 日志框架
 
-![img](D:/Typora/img/JavawebAi/1747299746151-1.png)
+![img](../img/JavawebAi/1747299746151-1.png)
 
 - **JUL：**这是JavaSE平台提供的官方日志框架，也被称为JUL。配置相对简单，但不够灵活，性能较差。
 - **Log4j：**一个流行的日志框架，提供了灵活的配置选项，支持多种输出目标。
@@ -2053,7 +2053,7 @@ public class LogTest {
 
 运行单元测试，可以在控制台中看到输出的日志，如下所示：
 
-![img](D:/Typora/img/JavawebAi/1747299813789-4.png)
+![img](../img/JavawebAi/1747299813789-4.png)
 
 我们可以看到在输出的日志信息中，不仅输出了日志的信息，还包括：日志的输出时间、线程名、具体在那个类中输出的。 
 
@@ -2226,7 +2226,7 @@ public class DeptController {
 
 那接下来，我们可以对比一下，使用PageHelper分页插件进行分页 与 原始方式进行分页代码实现的上的差别。
 
-![img](D:/Typora/img/JavawebAi/1747318023529-7.png)
+![img](../img/JavawebAi/1747318023529-7.png)
 
 - Mapper接口层：
 	- 原始的分页查询功能中，我们需要在Mapper接口中定义两条SQL语句。   
@@ -2286,17 +2286,17 @@ public PageResult page(Integer page, Integer pageSize) {
 
 - 请求参数：/emps?name=张&gender=1&begin=2007-09-01&end=2022-09-01&page=1&pageSize=10
 
-那我们在controller层方法中，接收请求参数的时候，直接在controller方法中声明这样6个参数即可，这样做，功能可以实现，但是不方便维护和管理。![img](D:/Typora/img/JavawebAi/1747365720253-2.png)
+那我们在controller层方法中，接收请求参数的时候，直接在controller方法中声明这样6个参数即可，这样做，功能可以实现，但是不方便维护和管理。![img](../img/JavawebAi/1747365720253-2.png)
 
 那接下来呢，我们就可以通过 **通义零码** AI辅助工具，对这一块儿的代码进行优化。 具体操作如下：
 
-![img](D:/Typora/img/JavawebAi/1747365720249-1.png)
+![img](../img/JavawebAi/1747365720249-1.png)
 
 优化思路：定义一个实体类，来封装这几个请求参数。 **【需要保证，前端传递的请求参数和实体类的属性名是一样的】**
 
 当我们在测试的时候，页码输入负数，查询是有问题的，查不到对应的数据了。
 
-![img](D:/Typora/img/JavawebAi/1747365745346-7.png)
+![img](../img/JavawebAi/1747365745346-7.png)
 
 那其实在PageHelper中，我们可以通过合理化参数配置，来解决这个问题。直接在application.yml中，引入如下配置即可：
 
@@ -2310,7 +2310,7 @@ pagehelper:
 
 当前，我们在查询的时候，Mapper映射配置文件中的SQL语句中，查询条件是写死的。 而我们在员工管理中，根据条件查询员工信息时，查询条件是可选的，可以输入也可以不输入。
 
-![img](D:/Typora/img/JavawebAi/1747365771321-10.png)
+![img](../img/JavawebAi/1747365771321-10.png)
 
 - 如果只输入 **姓名** 这个查询条件，则SQL语句中只根据name字段查询，SQL如下：
 
@@ -2372,19 +2372,19 @@ where e.name like concat('%',#{name},'%') and e.gender = #{gender}；
 
 一个员工，是可以有多段工作经历的，所以在页面上将来用户录入员工信息时，可以自己根据需要添加多段工作经历。页面原型展示如下：
 
-![img](D:/Typora/img/JavawebAi/1747365825947-13.png)
+![img](../img/JavawebAi/1747365825947-13.png)
 
 那如果员工只有一段工作经历，我们就需要往工作经历表中保存一条记录。 执行的SQL如下：
 
-![img](D:/Typora/img/JavawebAi/1747365825948-14.png)
+![img](../img/JavawebAi/1747365825948-14.png)
 
 如果员工有两段工作经历，我们就需要往工作经历表中保存两条记录。执行的SQL如下：
 
-![img](D:/Typora/img/JavawebAi/1747365825949-15.png)
+![img](../img/JavawebAi/1747365825949-15.png)
 
 如果员工有三段工作经历，我们就需要往工作经历表中保存三条记录。执行的SQL如下：
 
-![img](D:/Typora/img/JavawebAi/1747365825949-16.png)
+![img](../img/JavawebAi/1747365825949-16.png)
 
 所以，这里最终我们需要执行的是批量插入数据的insert语句。
 
@@ -2555,11 +2555,11 @@ public void save(Emp emp) {
 
 重新启动服务后，打开Apifox进行测试，请求添加员工的接口：
 
-![img](D:/Typora/img/JavawebAi/1747400623615-2.png)
+![img](../img/JavawebAi/1747400623615-2.png)
 
 通过Apifox返回的结果，我们看到抛出异常了。然后我们在回到IDEA的控制台来看一下。
 
-![img](D:/Typora/img/JavawebAi/1747400623614-1.png)
+![img](../img/JavawebAi/1747400623614-1.png)
 
 我们看到数据库的事务居然提交了，并没有进行回滚。
 
@@ -2609,7 +2609,7 @@ public void save(Emp emp) throws Exception {
 
 例如：两个事务方法，一个A方法，一个B方法。在这两个方法上都添加了@Transactional注解，就代表这两个方法都具有事务，而在A方法当中又去调用了B方法。
 
-![img](D:/Typora/img/JavawebAi/1747400842193-7.png)
+![img](../img/JavawebAi/1747400842193-7.png)
 
 所谓事务的传播行为，指的就是在A方法运行的时候，首先会开启一个事务，在A方法当中又调用了B方法， B方法自身也具有事务，那么B方法在运行的时候，到底是加入到A方法的事务当中来，还是B方法在运行的时候新建一个事务？这个就涉及到了事务的传播行为。
 
@@ -2749,7 +2749,7 @@ public void save(Emp emp) {
 
 重新启动SpringBoot服务，测试新增员工操作 。我们可以看到控制台中输出的日志：
 
-![img](D:/Typora/img/JavawebAi/1747401047123-10.png)
+![img](../img/JavawebAi/1747401047123-10.png)
 
 从日志中我们可以看到：
 
@@ -2791,7 +2791,7 @@ public class EmpLogServiceImpl implements EmpLogService {
 
 重启SpringBoot服务，再次测试 新增员工的操作 ，会看到具体的日志如下：
 
-![img](D:/Typora/img/JavawebAi/1747401047123-11.png)
+![img](../img/JavawebAi/1747401047123-11.png)
 
 那此时，`EmpServiceImpl` 中的 `save` 方法运行时，会开启一个事务。 当调用  `empLogService.insertLog(empLog)`  时，也会创建一个新的事务，那此时，当 `insertLog` 方法运行完毕之后，事务就已经提交了。 即使外部的事务出现异常，内部已经提交的事务，也不会回滚了，因为是两个独立的事务。
 
@@ -2811,7 +2811,7 @@ public class EmpLogServiceImpl implements EmpLogService {
 
 事务的四大特性简称为：ACID
 
-![img](D:/Typora/img/JavawebAi/1747401066120-16.png)
+![img](../img/JavawebAi/1747401066120-16.png)
 
 - **原子性（Atomicity）** ：原子性是指事务包装的一组sql是一个不可分割的工作单元，事务中的操作要么全部成功，要么全部失败。
 - **一致性（Consistency）**：一个事务完成之后数据都必须处于一致性状态。
@@ -2849,7 +2849,7 @@ public class EmpLogServiceImpl implements EmpLogService {
 </html>
 ```
 
-![img](D:/Typora/img/JavawebAi/1747401900483-19.png)
+![img](../img/JavawebAi/1747401900483-19.png)
 
 上传文件的原始form表单，要求表单必须具备以下三点（上传文件页面三要素）：
 
@@ -2861,7 +2861,7 @@ public class EmpLogServiceImpl implements EmpLogService {
 
 在提供的"课程资料"中有一个名叫"文件上传"的文件夹，直接将里的 `upload.html` 文件，复制到springboot项目工程下的static目录里面。
 
-![img](D:/Typora/img/JavawebAi/1747401900485-20.png)
+![img](../img/JavawebAi/1747401900485-20.png)
 
 **2). 生成的服务端代码形式如下**
 
@@ -2901,7 +2901,7 @@ public class UploadController {
 - 年龄： `Integer  age`
 - 文件： `MultipartFile  file`
 
-![img](D:/Typora/img/JavawebAi/1747401900486-21.png)
+![img](../img/JavawebAi/1747401900486-21.png)
 
 > Spring中提供了一个API：MultipartFile，使用这个API就可以来接收到上传的文件
 
@@ -2979,7 +2979,7 @@ public class UploadController {
 
 在解决了文件名唯一性的问题后，我们再次上传一个较大的文件(超出1M)时发现，后端程序报错：
 
-![img](D:/Typora/img/JavawebAi/1747402252508-28.png)
+![img](../img/JavawebAi/1747402252508-28.png)
 
 报错原因呢，是因为：在SpringBoot中，文件上传时默认单个文件最大大小为1M
 
@@ -3018,7 +3018,7 @@ spring：
 
 第三方服务使用的通用思路，我们做一个简单介绍之后，接下来我们就来介绍一下我们当前要使用的阿里云oss对象存储服务具体的使用步骤。
 
-![img](D:/Typora/img/JavawebAi/1747403738902-31.png)
+![img](../img/JavawebAi/1747403738902-31.png)
 
 > **Bucket：**存储空间是用户用于存储对象（Object，就是文件）的容器，所有的对象都必须隶属于某个存储空间。
 
@@ -3030,37 +3030,37 @@ spring：
 
 https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Fwww.aliyun.com%2F
 
-![img](D:/Typora/img/JavawebAi/1747403773265-34.png)
+![img](../img/JavawebAi/1747403773265-34.png)
 
 **2). 注册完账号之后，就可以登录阿里云**
 
-![img](D:/Typora/img/JavawebAi/1747403773266-35.png)
+![img](../img/JavawebAi/1747403773266-35.png)
 
 1. ##### 开通OSS云服务
 
 **1). 通过控制台找到对象存储OSS服务**
 
-![img](D:/Typora/img/JavawebAi/1747403773266-36.png)
+![img](../img/JavawebAi/1747403773266-36.png)
 
  选择要开通的服务
 
-![img](D:/Typora/img/JavawebAi/1747403773267-37.png)
+![img](../img/JavawebAi/1747403773267-37.png)
 
 如果是第一次访问，还需要开通对象存储服务OSS 
 
-![img](D:/Typora/img/JavawebAi/1747403773267-38.png)
+![img](../img/JavawebAi/1747403773267-38.png)
 
 **2). 开通OSS服务之后，就可以进入到阿里云对象存储的控制台**
 
-![img](D:/Typora/img/JavawebAi/1747403773267-39.png)
+![img](../img/JavawebAi/1747403773267-39.png)
 
 **3). 点击左侧的 "Bucket列表"，创建一个Bucket**
 
-![img](D:/Typora/img/JavawebAi/1747403773267-40.png)
+![img](../img/JavawebAi/1747403773267-40.png)
 
 输入Bucket的相关信息.
 
-![img](D:/Typora/img/JavawebAi/1747403773267-41.png)
+![img](../img/JavawebAi/1747403773267-41.png)
 
 其他的信息，配置项使用默认的即可。
 
@@ -3070,13 +3070,13 @@ https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Fwww.aliy
 
 点击 "AccessKey管理"，进入到管理页面。
 
-![img](D:/Typora/img/JavawebAi/1747403773268-42.png)
+![img](../img/JavawebAi/1747403773268-42.png)
 
 点击 "创建AccessKey"。
 
-![img](D:/Typora/img/JavawebAi/1747403773268-43.png)
+![img](../img/JavawebAi/1747403773268-43.png)
 
-![img](D:/Typora/img/JavawebAi/1747403773268-44.png)
+![img](../img/JavawebAi/1747403773268-44.png)
 
 **2).  配置AccessKey**
 
@@ -3109,13 +3109,13 @@ echo %OSS_ACCESS_KEY_SECRET%
 
 在刚才我们制作的AliyunOSS操作的工具类中，我们直接将 endpoint、bucketName参数直接在java文件中写死了。如下所示：
 
-![img](D:/Typora/img/JavawebAi/1747403886661-67.png)
+![img](../img/JavawebAi/1747403886661-67.png)
 
 如果后续，项目要部署到测试环境、上生产环境，我们需要来修改这两个参数。 而如果开发一个大型项目，所有用到的技术涉及到的这些个参数全部写死在java代码中，是非常不便于维护和管理的。 
 
 那么对于这些容易变动的参数，我们可以将其配置在配置文件中，然后通过 `@Value` 注解来注解外部配置的属性。如下所示：
 
-![img](D:/Typora/img/JavawebAi/1747403886662-68.png)
+![img](../img/JavawebAi/1747403886662-68.png)
 
 具体实现代码如下：
 
@@ -3197,7 +3197,7 @@ public class AliyunOSSOperator {
 
 但是使用@Value注解注入配置文件的配置项，如果配置项多，注入繁琐，不便于维护管理 和 复用。如下所示:
 
-![img](D:/Typora/img/JavawebAi/1747403886662-69.png)
+![img](../img/JavawebAi/1747403886662-69.png)
 
 >  那么有没有一种方式可以简化这些配置参数的注入呢？答案是肯定有，在Spring中给我们提供了一种简化方式，可以直接将配置文件中配置项的值自动的注入到对象的属性中。
 
@@ -3211,7 +3211,7 @@ Spring提供的简化方式套路：
 
 3). 在实体类上添加`@ConfigurationProperties`注解，并通过perfect属性来指定配置参数项的前缀
 
-![img](D:/Typora/img/JavawebAi/1747403886662-70.png)
+![img](../img/JavawebAi/1747403886662-70.png)
 
 **具体实现步骤:**
 
@@ -3668,7 +3668,7 @@ List<Map> countEmpGenderData();
 
 所谓无状态，指的是每一次请求都是独立的，下一次请求并不会携带上一次请求的数据。而浏览器与服务器之间进行交互，基于HTTP协议也就意味着现在我们通过浏览器来访问了登陆这个接口，实现了登陆的操作，接下来我们在执行其他业务操作时，服务器也并不知道这个员工到底登陆了没有。因为HTTP协议是无状态的，两次请求之间是独立的，所以是无法判断这个员工到底登陆了没有。
 
-![img](D:/Typora/img/JavawebAi/1747676094833-1.png)
+![img](../img/JavawebAi/1747676094833-1.png)
 
 那应该怎么来实现登录校验的操作呢？具体的实现思路可以分为两部分：
 
@@ -3724,7 +3724,7 @@ List<Map> countEmpGenderData();
 2. Session（服务端会话跟踪技术）：数据存储在储在服务端
 3. 令牌技术
 
-![image](D:/Typora/img/JavawebAi/image.png)
+![image](../img/JavawebAi/image.png)
 
 ## 4.3 JWT令牌
 
@@ -3889,7 +3889,7 @@ public class TliasManagementApplication {
 
 我们要完成登录校验，主要是利用Filter过滤器实现，而Filter过滤器的流程步骤：
 
-![img](D:/Typora/img/JavawebAi/1747701117933-1.png)
+![img](../img/JavawebAi/1747701117933-1.png)
 
 基于上面的业务流程，我们分析出具体的操作步骤：
 
@@ -3989,7 +3989,7 @@ public class TokenFilter implements Filter {
 - 拦截器是Spring框架中提供的，用来动态拦截控制器方法的执行。
 - 拦截器的作用：拦截请求，在指定方法调用前后，根据业务需要执行预先设定的代码。
 
-![img](D:/Typora/img/JavawebAi/1747701872611-4.png)
+![img](../img/JavawebAi/1747701872611-4.png)
 
 在拦截器当中，我们通常也是做一些通用性的操作，比如：我们可以通过拦截器来拦截前端发起的请求，将登录校验的逻辑全部编写在拦截器当中。在校验的过程当中，如发现用户登录了(携带JWT令牌且是合法令牌)，就可以直接放行，去访问spring当中的资源。如果校验时发现并没有登录或是非法令牌，就可以直接给前端响应未登录的错误信息。
 
