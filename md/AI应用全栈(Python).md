@@ -881,20 +881,64 @@ def f(name, age, gender="男", city="武汉"):   # ✅ 多个默认参数可以
 > `args` / `kwargs` 只是**约定俗成的名字**，不是关键字，可以叫 `*data` / `**options`。
 
 ```python
-def calc_data(*args, **kwargs):
-    """
-    :param args: 要计算的一批数据
-    :param kwargs: 选项（rd 保留位数、print 是否打印）
-    """
-    max_v, min_v = max(args), min(args)
-    avg_v = sum(args) / len(args)
-    if "rd" in kwargs:
-        avg_v = round(avg_v, kwargs.get("rd"))
-    if kwargs.get("print"):
-        print(f"最小值{min_v} 最大值{max_v} 平均值{avg_v}")
-    return min_v, max_v, avg_v
+# ============================================================================
+# 练习1：智能数据筛选器
+# ============================================================================
+# 题目描述：
+#   请设计一个通用数据筛选函数 filter_data，要求功能如下：
+#   1. 通过 *args 接收任意数量的数值数据
+#   2. 通过 **kwargs 接收筛选配置，支持的配置项包括：
+#      - threshold：阈值，只保留大于等于该值的数据（默认：无阈值）
+#      - top_n：只保留前N个（默认：全部保留）
+#      - unique：是否去重（默认 False）
+#      - sort_order：排序方式，"asc" 升序 / "desc" 降序（默认 "asc"）
+#   3. 为所有函数添加完整的类型注解
+#
+#   测试：
+#     filter_data(5,2,9,1,7,3,8,2,9,4, threshold=5, unique=True, sort_order="desc")
+#       → [9, 8, 7, 5]
+#     filter_data(3,5,1,8,6, top_n=3)
+#       → [1, 3, 5]
+# ============================================================================
 
-calc_data(1, 2, 3, 4, 5, rd=3, print=False)
+def filter_data(*args:int|float|str,**kwargs) -> list[int]:
+    """
+    智能数据筛选器
+    :param args:    任意数量的数值数据
+    :param kwargs:  筛选配置，支持：
+        - threshold:  阈值，只保留 >= 该值的数据（默认 None，不筛）
+        - top_n:      只保留前 N 个（默认 None，全部保留）
+        - unique:     是否去重（默认 False）
+        - sort_order: 排序方式，"asc"/"desc"（默认 "asc"）
+    :return:        筛选后的列表
+        """
+    threshold = kwargs.get("threshold")          # None 表示不筛
+    top_n = kwargs.get("top_n")                  # None 表示全保留
+    unique = kwargs.get("unique", False)
+    sort_order = kwargs.get("sort_order", "asc")
+
+    data = list(args)
+
+    #阈值，只保留 >= 该值的数据
+    if threshold is not None:
+        data = [x for x in data if x >= threshold]
+
+    #去重
+    if unique:
+        data = list(set(data))
+        
+    #排序
+    data.sort(reverse=(sort_order == "desc"))
+
+    #只保留前 N 个
+    if top_n is not None:
+        data = data[:top_n]
+    return data
+
+print(filter_data(5,2,9,1,7,3,8,2,9,4, threshold=5, unique=True, sort_order="desc"))
+#       → [9, 8, 7, 5]
+print(filter_data(3,5,1,8,6, top_n=3))
+#       → [1, 3, 5]
 ```
 
 ### 5.3.4 参数可以是函数
@@ -1092,9 +1136,552 @@ __all__ = ["my", "me"]        # 控制 from 包名 import * 导出哪些模块
 
 ---
 
+# 八、面向对象
+
+面向对象（OOP）是组织代码的另一种思路：先找系统中**有哪些"东西"**（类），再想每个东西**有哪些数据、能做什么**（属性和方法）。Python 里"一切皆对象"——前面用的列表、字符串，都是对象。
+
+## 8.1 类与对象
+
+- **类**：一张"图纸"/"模板"，只定义有什么属性、能做什么，本身不是实体。
+- **对象**：按图纸造出来的实体（实例）。
+
+**两种定义方式：**
+
+```python
+# 方式一：先建空类，再动态加属性（不推荐）
+class Car:
+    pass
+
+car = Car()
+car.brand = "BMW"
+car.name = "X5"
+car.price = 500000
+print(car.brand, car.name, car.price)
+print(car.__dict__)      # {'brand': 'BMW', 'name': 'X5', 'price': 500000}
+```
+
+```python
+# 方式二：用 __init__ 统一初始化（推荐）
+class Car:
+    def __init__(self, c_brand, c_name, c_price):   # 创建对象时自动调用
+        self.brand = c_brand
+        self.name = c_name
+        self.price = c_price
+
+c1 = Car("BMW", "X5", 500000)       # 自动执行 __init__
+c2 = Car("奔驰", "GLC", 400000)
+print(c1.__dict__)                  # {'brand': 'BMW', ...}
+```
+
+> **`__init__`（构造方法）**：创建对象时自动执行，用来设置初始属性。
+> **`self`**：方法的第一个参数，代表"当前这个对象"，创建对象时**不用手动传**。
+> **类名用大驼峰**：`UserInfo`、`UserAccount`。
+> 定义在类外叫**函数**，定义在类里叫**方法**。
+
+## 8.2 实例方法
+
+属于对象的方法，必须通过对象调用。
+
+```python
+class Car:
+    def __init__(self, c_brand, c_name, c_price):
+        self.brand = c_brand
+        self.name = c_name
+        self.price = c_price
+
+    def running(self, road):
+        """用哪个对象调用，self 就是哪个对象"""
+        print(f"{self.brand} {self.name} 正在{road}行驶...")
+
+c1 = Car("宝马", "X5", 500000)
+c1.running("关山大道")     # self 就是 c1
+```
+
+## 8.3 魔法方法
+
+以双下划线开头和结尾的特殊方法，**不需要手动调用**，Python 在合适时机自动调用。
+
+| 魔法方法 | 作用 |
+|---|---|
+| `__init__` | 初始化方法（对象创建时） |
+| `__str__` | 返回对象的字符串形式（`print(对象)` 时触发） |
+| `__repr__` | 同 `__str__`，但**打印容器时也生效** |
+| `__eq__` | `==` 比较两个对象是否相等 |
+| `__lt__` / `__le__` | `<` / `<=` |
+| `__gt__` / `__ge__` | `>` / `>=` |
+
+**`__str__` 与 `__repr__` 的关键区别：**
+
+```python
+class Car:
+    def __init__(self, brand, name, price):
+        self.brand, self.name, self.price = brand, name, price
+
+    def __str__(self):
+        return f"品牌：{self.brand} 名称：{self.name} 价格：{self.price}元"
+
+    def __repr__(self):
+        return f"品牌：{self.brand} 名称：{self.name} 价格：{self.price}元"
+
+    def __eq__(self, other):
+        return self.brand == other.brand and self.name == other.name
+
+    def __gt__(self, other):
+        return self.price > other.price
+
+c1 = Car("宝马", "X5", 550000)
+c2 = Car("宝马", "X5", 500000)
+
+print(c1)            # 优先 __str__，没有则用 __repr__
+print([c1, c2])      # 容器打印走 __repr__，不走 __str__
+print(c1 == c2)      # True —— 走 __eq__；未定义则比较内存地址
+print(c1 > c2)       # True —— 走 __gt__；未定义直接报错
+```
+
+> **不定义魔法方法时**：`print(对象)` 输出 `<__main__.Car object at 0x...>`（内存地址）；`==` 比的是地址；`>` 直接报错。
+
+## 8.4 实例属性与类属性
+
+| 类型 | 定义位置 | 归属 | 用途 |
+|---|---|---|---|
+| **实例属性** | `__init__` 内，`self.xxx = ...` | 每个对象独立 | 对象特有的数据 |
+| **类属性** | 类中、`__init__` 外 | 所有对象共享 | 共享数据/配置 |
+
+```python
+class Car:
+    wheel = 4                       # 类属性：所有车都 4 个轮子
+
+    def __init__(self, brand, name, price):
+        self.brand = brand          # 实例属性：每辆车各不相同
+        self.name = name
+        self.price = price
+
+print(Car.wheel)    # 4   通过类访问
+print(c1.wheel)     # 4   通过对象访问：先找实例属性，找不到再找类属性
+```
+
+> **查找顺序：实例属性 → 类属性。**
+
+## 8.5 封装
+
+把属性和方法**藏在类内部**，只对外暴露必要接口。私有成员用 **`__`（两个下划线）** 开头。
+
+```python
+class Car:
+    def __init__(self, brand, name, color, owner):
+        self.brand = brand
+        self.name = name
+        self.color = color
+        self.__owner = owner        # 私有属性
+
+    def run(self):
+        print(f"{self.__owner}驾驶着{self.color}的{self.brand} {self.name}")
+        self.__control_fuel()       # 类内部可以访问私有方法
+
+    def __control_fuel(self):       # 私有方法
+        print("油门正在被控制...")
+
+    def get_owner(self):            # 对外暴露的公共读取接口
+        return self.__owner
+
+car = Car("BMW", "X5", "黑色", "阳哥")
+car.run()
+print(car.get_owner())              # 通过公共方法间接读私有属性
+
+# car.__owner          # AttributeError
+# car.__control_fuel() # AttributeError
+```
+
+> **Python 没有真正的私有机制**，靠的是**名称改写（name mangling）**：
+> `__owner` 变成 `_Car__owner`，`__control_fuel` 变成 `_Car__control_fuel`
+> 所以只是"改了名字让你调不到"，并非访问限制。
+
+## 8.6 继承
+
+子类自动获得父类的**非私有**属性和方法，提高代码复用。
+
+```python
+class Car:
+    def __init__(self, brand, name, color, owner):
+        self.brand = brand
+        self.name = name
+        self.color = color
+        self.__owner = owner
+
+    def start(self):
+        print(f"{self.color}的{self.brand} {self.name} 已启动...")
+
+    def get_owner(self):
+        return self.__owner
+
+# 子类继承父类：class 子类(父类)
+class FuelCar(Car):
+    def __repr__(self):
+        return f"{self.brand} {self.name} 车主：{self.get_owner()}"
+
+class ElectricCar(Car):
+    pass
+
+fc = FuelCar("BMW", "X5", "黑色", "阳哥")
+fc.start()          # 直接用父类的方法
+print(fc)
+```
+
+> ⚠️ **父类的私有属性和私有方法不会被继承**（子类里访问 `self.__owner` 会报错，需走父类的公共方法）。
+
+## 8.7 重写
+
+子类中重新定义父类的同名方法，用子类实现替换父类实现。
+
+```python
+class Car:
+    def charge(self):
+        print(f"{self.brand} {self.name} 正在补充燃料...")
+
+class FuelCar(Car):
+    def charge(self):
+        super().charge()        # 方式一：调用父类方法
+        # Car.charge(self)      # 方式二：类名.方法名(self)
+        print(f"{self.brand} {self.name} 正在加油！")
+
+class ElectricCar(Car):
+    def charge(self):
+        Car.charge(self)
+        print(f"{self.brand} {self.name} 正在充电...")
+
+FuelCar("BMW", "X5").charge()   # 子类有重写就执行子类的
+```
+
+**调用父类方法的两种写法：** `super().方法名()` 或 `父类名.方法名(self)`
+
+## 8.8 多继承与 MRO
+
+```python
+class Car:
+    def __init__(self, brand, name):
+        self.brand = brand
+        self.name = name
+    def run(self):
+        print(f"{self.brand} {self.name} 正在行驶...")
+
+class HuaweiAiDriving:
+    def __init__(self, version="v1.0"):
+        self.version = version
+    def run(self):
+        print(f"华为智驾 {self.version} 正在行驶...")
+
+class WenJieCar(Car, HuaweiAiDriving):
+    def __init__(self, brand, name, version="v1.0"):
+        super().__init__(brand, name)               # 第一个父类
+        HuaweiAiDriving.__init__(self, version)     # 指定第二个父类
+
+    def run(self):
+        Car.run(self)
+        HuaweiAiDriving.run(self)
+
+print(WenJieCar.__mro__)
+# (WenJieCar, Car, HuaweiAiDriving, object)
+```
+
+> **MRO（方法解析顺序）**：多个父类有同名方法时，**按顺序优先用第一个**。用 `类名.__mro__` 或 `类名.mro()` 查看。
+
+## 8.9 多态
+
+同一个父类方法，在不同子类重写后表现出不同形态。
+
+```python
+class Car:
+    def charge(self):
+        print("正在补充燃料...")
+
+class FuelCar(Car):
+    def charge(self):
+        print("燃油汽车正在加油 ...")
+
+class ElectricCar(Car):
+    def charge(self):
+        print("电动汽车正在充电...")
+
+def handle_charge(car: Car):     # 形参写父类类型
+    car.charge()                 # 传谁进来就调谁的方法
+
+handle_charge(FuelCar())         # 燃油汽车正在加油 ...
+handle_charge(ElectricCar())     # 电动汽车正在充电...
+```
+
+> **应用场景：定义方法时形参尽量写父类类型**，调用时可传任意子类对象。
+
+## 8.10 鸭子类型（Duck Typing）
+
+"如果它走路像鸭子，叫起来也像鸭子，那它就是鸭子。"
+
+```python
+class Duck:
+    def __init__(self, name, age):
+        self.name, self.age = name, age
+    def swimming(self):
+        print(f"鸭子 {self.name} 正在游泳...")
+
+class Dog:
+    def __init__(self, name, age):
+        self.name, self.age = name, age
+    def swimming(self):
+        print(f"狗 {self.name} 正在游泳...")
+
+def go_swimming(duck):       # 不检查类型，只要求有 swimming 方法
+    duck.swimming()
+
+go_swimming(Duck("唐老鸭", 2))
+go_swimming(Dog("旺财", 4))
+```
+
+> **关注行为（有什么方法），而不是类型（是什么类）。** 不需要继承关系也能用。
+
+## 8.11 抽象类
+
+强制子类必须实现某些方法，把错误提前到开发阶段。
+
+```python
+from abc import ABC, abstractmethod
+
+class Member(ABC):                  # 继承 ABC 才是抽象类
+    def __init__(self, member_id, name, password):
+        self.member_id = member_id
+        self.name = name
+        self.password = password
+
+    @abstractmethod                 # 抽象方法：只声明，不实现
+    def get_max_borrowed_num(self) -> int:
+        pass
+
+class NormalMember(Member):
+    def get_max_borrowed_num(self) -> int:
+        return 3                    # 不重写就无法创建对象
+
+class VipMember(Member):
+    def __init__(self, member_id, name, password, vip_level):
+        super().__init__(member_id, name, password)
+        self.vip_level = vip_level
+
+    def get_max_borrowed_num(self) -> int:
+        return 6 + self.vip_level
+```
+
+> **抽象类不能被实例化**；子类**必须实现所有抽象方法**才能创建对象。
+> 两个核心：`ABC`（抽象类的父类）+ `\@abstractmethod`（标记抽象方法）。
+
+---
+
+# 九、异常处理
+
+程序不可能永远按预期执行——用户会输错、文件会缺失、网络会断。异常处理让你**提前准备预案**，出错时给出提示并继续运行，而不是整个程序崩溃。
+
+## 9.1 什么是异常
+
+异常是程序运行中出现的错误，会**中断正常执行流程**。
+
+```python
+total = 20000
+num = input("请输入取款金额: ")
+print(f"余额为: {total - int(num)}")    # 输入 "ABC" 触发 ValueError，后面代码不再执行
+print("请取出您的银行卡")
+```
+
+> 异常不是坏东西，而是编写健壮程序的重要工具——它保证了数据的正确性。
+
+## 9.2 try...except
+
+```python
+try:
+    可能出现异常的业务代码
+except 异常类型1 as 变量名:
+    出现异常1时的预案
+except 异常类型2 as 变量名:
+    出现异常2时的预案
+except Exception as err:        # 兜底：所有异常的父类
+    其他异常的处理
+finally:
+    无论是否异常都会执行
+```
+
+```python
+try:
+    a = int(input("请输入第一个数："))
+    b = int(input("请输入第二个数："))
+    print(f"和：{a + b}")
+    print(f"商：{a / b}")
+except ValueError as err:
+    print("请输入数字！")          # err.args 里有异常原因，可记录到日志
+except ZeroDivisionError as err:
+    print("除数不能为0！")
+except Exception as err:
+    print("程序开小差了，请稍后重试！")
+finally:
+    print("无论是否发生异常，都会执行")
+print("程序执行结束")
+```
+
+**匹配规则：**
+
+- 程序正常时，`except` 块**不执行**。
+- 出错时**从上往下匹配**，命中第一个能处理该异常的 `except` 就执行。
+- 全都不匹配 → 异常继续往外抛，程序崩溃。
+- `Exception` 是所有常见异常的父类，通常放**最后一个兜底**。
+
+> **`finally`** 必须跟在 `try` 后，不能单独使用；常用于释放资源。
+
+## 9.3 异常传递
+
+异常在函数调用链中**层层上报**，直到有人处理它，或者程序崩溃。
+
+```python
+def fun1():
+    fun2()
+def fun2():
+    fun3()
+def fun3():
+    int(input("请输入数字："))     # 这里出错
+
+try:
+    fun1()                          # 异常沿 fun3 → fun2 → fun1 → 入口 一路抛出
+except Exception as e:
+    print("服务器正在升级，么么哒！")
+```
+
+## 9.4 实践：在入口处统一兜底
+
+程序的**入口**（`__main__`）捕获所有异常，用户看到友好提示，开发者看到真实原因：
+
+```python
+if __name__ == "__main__":
+    try:
+        LibrarySystem().run()
+    except Exception as e:
+        print(e.args)                    # 给开发人员看
+        print("服务器正在升级，么么哒！")   # 给用户看
+```
+
+> 快捷键：选中代码 → `Ctrl + Alt + T` → 选 try/except。
+
+---
+
+# 十、文件操作与 JSON
+
+数据写死在代码里，改一个图书就要改程序。把数据存进文件，**代码和数据就解耦了**。本章讲三件事：怎么读写文件、怎么保证资源一定被释放、怎么用 JSON 存取结构化数据。
+
+## 10.1 文件操作三步
+
+**打开 → 读/写 → 关闭**
+
+```python
+# 读文件
+f = open("resources/望庐山瀑布.txt", "r", encoding="utf-8")
+s = f.read()            # 读全部，返回字符串
+# f.readline()          # 读一行，返回字符串
+# f.readlines()         # 读全部，返回列表
+print(s)
+f.close()               # 必须关闭，否则文件被占用
+```
+
+```python
+# 写文件
+f = open("resources/静夜思.txt", "w", encoding="utf-8")
+f.write("静夜思(李白)\n\n")
+f.write("窗前明月光，\n")
+f.close()
+```
+
+**编码：**
+
+| 编码 | 说明 |
+|---|---|
+| ASCII | 只有数字、字母、常见符号，不支持中文 |
+| GBK | 中文标准，兼容 ASCII，不支持韩文/日文 |
+| **UTF-8** | **最通用，全球通用，推荐** |
+
+## 10.2 用 with 自动释放资源
+
+**问题：** 如果读写过程中出现异常，`f.close()` 不会执行，文件一直被占用。
+
+```python
+# 方案一：try...finally（繁琐）
+f = open("resources/静夜思.txt", "w", encoding="utf-8")
+try:
+    f.write("窗前明月光，\n")
+    1 / 0                       # 这里出错
+finally:
+    f.close()                   # 一定会执行
+```
+
+```python
+# 方案二：with 上下文管理器（推荐）
+with open("resources/静夜思.txt", "w", encoding="utf-8") as f:
+    f.write("静夜思(李白)\n\n")
+    f.write("窗前明月光，\n")
+# 离开代码块自动关闭，即使中途抛异常
+```
+
+> `with` 是**语法糖**：让代码更简洁，但没有增加新功能。
+> **语法糖**：`+=`、`-=`、推导式、`with` 都属于这类"更简洁的写法"。
+
+## 10.3 路径写法
+
+| 类型 | 说明 | 示例 |
+|---|---|---|
+| **相对路径**（推荐） | 从当前文件所在目录开始 | `./resources/a.txt`（`./` 可省略） |
+| **绝对路径** | 从文件系统根目录开始 | `D:/project/resources/a.txt` |
+
+- `.` 当前目录；`..` 上一级目录（`../第2章/file/a.txt`）
+- 反斜杠 `\` 在字符串中是转义符（`\n`、`\t`），所以要么写 `\\`，要么用 `/`
+
+> **项目开发推荐相对路径**：可移植性好、路径简洁。
+
+## 10.4 操作模式
+
+| 模式 | 含义 | 文件不存在时 |
+|---|---|---|
+| `r` | 只读（默认），指针在开头 | 报错 |
+| `w` | 只写，**清空原内容**后写入 | 创建新文件 |
+| `a` | 追加，新内容加在末尾 | 创建新文件 |
+
+## 10.5 JSON 序列化与反序列化
+
+JSON 是最常用的数据交换格式。`json` 模块提供两个核心函数：
+
+- **序列化**：字典/列表 → JSON 字符串 → 写入文件
+- **反序列化**：文件里的 JSON 字符串 → 字典/列表
+
+```python
+import json
+
+# 序列化：数据写入文件
+user_list = [
+    {"name": "张益达", "age": 18, "gender": "男"},
+    {"name": "张伟", "age": 19, "gender": "女"}
+]
+with open("user.json", "w", encoding="utf-8") as f:
+    json.dump(user_list, f, ensure_ascii=False, indent=2)
+```
+
+```python
+# 反序列化：从文件读出数据
+with open("user.json", "r", encoding="utf-8") as f:
+    my_list = json.load(f)
+print(my_list, type(my_list))        # list
+```
+
+| 参数 | 作用 |
+|---|---|
+| `ensure_ascii=False` | 不转义中文，保留原样（默认 True 会把中文转成 Unicode 转义） |
+| `indent=2` | 缩进 2 空格，格式化输出，便于阅读 |
+
+> **为什么要用文件？** 数据写死在代码里，新增图书/会员就要改代码。存到文件后，改数据只需改文件，代码不用动。
+
+---
+
 # 附录：速查表
 
-按「要做什么 → 怎么写」组织的两张速查表，复习和写代码时直接查。
+按「要做什么 → 怎么写」组织的三张速查表，复习和写代码时直接查。
 
 ## 附录一：基础语法
 
@@ -1141,3 +1728,32 @@ __all__ = ["my", "me"]        # 控制 from 包名 import * 导出哪些模块
 | 类型注解 | `def f(s: str) -> int:` |
 | 模块入口 | `if __name__ == "__main__":` |
 | 导入模块 | `import m` / `from m import f` |
+
+## 附录三：面向对象与文件
+
+| 需求 | 写法 |
+|---|---|
+| 定义类 | `class Car:` |
+| 构造方法 | `def __init__(self, 参数):` |
+| 创建对象 | `c = Car("BMW", "X5")` |
+| 实例属性 | `self.xxx = 值`（在 `__init__` 内） |
+| 类属性 | 类中、`__init__` 外：`wheel = 4` |
+| 实例方法 | `def run(self):` |
+| 打印对象可读 | `def __repr__(self): return ...` |
+| 对象相等 | `def __eq__(self, other):` |
+| 对象比大小 | `def __gt__(self, other):` |
+| 私有属性 | `self.__owner = x`（外部访问报错） |
+| 读私有属性 | 定义公共 `get_xxx()` 方法 |
+| 继承 | `class 子类(父类):` |
+| 多继承 | `class 子类(父类1, 父类2):` |
+| 重写方法 | 子类定义同名方法 |
+| 调父类方法 | `super().方法名()` / `父类名.方法名(self)` |
+| 查看 MRO | `类名.__mro__` |
+| 抽象类 | `class A(ABC):` + `@abstractmethod` |
+| 捕获异常 | `try: ... except 类型 as e: ...` |
+| 一定执行 | `finally:` |
+| 写文件 | `with open(路径, "w", encoding="utf-8") as f:` |
+| 读文件 | `with open(路径, "r", encoding="utf-8") as f:` |
+| 追加写入 | 模式用 `"a"` |
+| 序列化 JSON | `json.dump(数据, f, ensure_ascii=False, indent=2)` |
+| 反序列化 JSON | `json.load(f)` |
