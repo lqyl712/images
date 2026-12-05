@@ -411,6 +411,26 @@ s[::-1]     # 反转
 s[::-3]     # ['h', 'e', 'b']
 ```
 
+**切片赋值：** 切片也能放在赋值号左边，右侧必须是**可迭代对象**。
+
+```python
+a = [1, 2, 3, 4, 5]
+a[1:3] = [9]
+print(a)          # [1, 9, 4, 5]      2 个位置换成 1 个 → 变短
+
+a[1:2] = [7, 8, 9]
+print(a)          # [1, 7, 8, 9, 4, 5]   1 个位置换成 3 个 → 变长
+
+# a[1:3] = 100    # TypeError: can only assign an iterable
+a[1:3] = [100]    # ✅ 必须包一层列表
+```
+
+> **和普通索引赋值的本质区别：**
+> - `a[i] = x`：替换**一个**元素，长度不变。
+> - `a[i:j] = 可迭代对象`：把整段替换掉，**长度可变**。
+>
+> 右侧是数字不行（不是可迭代），必须写 `[100]`。
+
 ### 4.2.3 常用方法
 
 | 方法 | 作用 |
@@ -458,6 +478,58 @@ evens_sq = [n ** 2 for n in nums if n % 2 == 0]
 ```
 
 > **可迭代对象**：能被 for 一个个往外拿元素的对象 —— 列表、字符串、元组、range()、集合、字典等。
+
+### 4.2.6 共享引用与拷贝（重点）
+
+**本文的 `*` 复制的是引用，不是值。** 里面装的是不可变对象时看不出来，一旦装的是列表就会出问题：
+
+```python
+a = [[0] * 3] * 3
+a[0][0] = 1
+print(a)          # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]  三行一起变
+
+print(a[0] is a[1])   # True —— 三行是同一个列表对象
+```
+
+**为什么：** `[0] * 3` 先造出一个列表 L，`[L] * 3` 只是把**同一个 L 的引用**复制三份。`a[0][0] = 1` 改的是 L 内部，三行自然都看得见。
+
+**正确写法：** 每行独立创建。
+
+```python
+a = [[0] * 3 for _ in range(3)]    # 推导式每次循环新建列表
+# 或
+a = [[0, 0, 0] for _ in range(3)]
+
+print(a[0] is a[1])   # False
+```
+
+**浅拷贝与深拷贝：**
+
+```python
+x = [1, 2, 3]
+y = x[:]          # 浅拷贝：新建外层列表
+x[0] = 100
+print(y)          # [1, 2, 3]   不受影响
+
+z = [[1, 2], [3, 4]]
+w = z[:]          # 也是浅拷贝，但元素是内层列表的引用
+z[0][0] = 100
+print(w)          # [[100, 2], [3, 4]]   跟着变了！
+```
+
+- `x[0] = 100` 是**重新绑定外层第 0 个槽**，`y` 的槽是独立的 → 不受影响。
+- `z[0][0] = 100` 改的是**内层列表内部**，`w[0]` 和 `z[0]` 指向同一个内层列表 → 一起变。
+
+**要彻底独立就用深拷贝：**
+
+```python
+import copy
+w = copy.deepcopy(z)   # 递归复制所有嵌套可变对象
+z[0][0] = 100
+print(w)               # [[1, 2], [3, 4]]   完全隔离
+```
+
+> 小结：**`=` 是贴标签，`[:]` 只剥一层皮，`deepcopy` 才是真的复制。** 嵌套结构务必用 deepcopy。
 
 ## 4.3 字符串（str）
 
@@ -532,6 +604,15 @@ print(f"姓名：{name}，年龄{age}岁，身高{height:.3f}米！")
 | `startswith(x)` / `endswith(x)` | 判断开头 / 结尾，返回布尔值 |
 
 > **字符串不可变**：所有"修改"类方法都**返回新字符串**，原字符串不变。
+
+**`split()` 带不带参，行为完全不同：**
+
+```python
+"a b   c".split()      # ['a', 'b', 'c']   不带参：按任意连续空白切，丢弃空串
+"a--b".split("-")      # ['a', '', 'b']    带参：按固定分隔符切，保留空串
+```
+
+文本清洗时选错会多出一堆空字段，后续 `len()`、循环都要跟着处理脏数据。**清理空白分隔的文本用无参 `split()`。**
 
 ### 4.3.5 in 运算符
 
@@ -642,6 +723,17 @@ n1 = [19, 23, 54, 123]
 n2 = [55, 80, 123, 54]
 uniq = list({*n1, *n2})          # 解包进集合去重，再转回列表
 ```
+
+**去重是按"值相等"，不是按类型：**
+
+```python
+print({1, 1.0, True})        # {1}
+print(len({1, 1.0, True}))   # 1
+```
+
+**为什么：** 集合去重靠 **hash 相等 + `==` 为真**。`hash(1) == hash(1.0) == hash(True)`，且 `1 == 1.0 == True` 都成立，三者被视为同一元素，只留下最先插入的 `1`。
+
+**这违反"可存不同类型"吗：** 不违反。集合允许放不同类型，只是按值相等去重——1、1.0、True 在数值上本来就相等。**真要区分类型**，得换个结构，比如用 `(type(x), x)` 做键。
 
 ### 4.5.2 集合推导式
 
@@ -868,6 +960,32 @@ def f(name, age, gender="男", city="武汉"):   # ✅ 多个默认参数可以
 
 # def f(name, age=0, gender, city="武汉"):    # ❌ 报错
 ```
+
+**经典坑：默认值不要用可变对象。**
+
+```python
+def f(x, lst=[]):
+    lst.append(x)
+    return lst
+
+print(f(1))   # [1]
+print(f(2))   # [1, 2]      没有重新开始
+print(f(3))   # [1, 2, 3]
+```
+
+**为什么：** 默认值在**函数定义时只求值一次**，那个 `[]` 挂在函数对象上，所有没传 `lst` 的调用共享同一个列表。这不是 bug，是默认参数的求值时机决定的。
+
+**正确写法**——用 `None` 占位，进函数再新建：
+
+```python
+def f(x, lst=None):
+    if lst is None:
+        lst = []
+    lst.append(x)
+    return lst
+```
+
+这样每次调用都拿到新列表，`f(1)`、`f(2)` 互不影响。
 
 ### 5.3.3 不定长参数（重点）
 
@@ -1576,7 +1694,7 @@ if __name__ == "__main__":
 ```python
 # 读文件
 f = open("resources/望庐山瀑布.txt", "r", encoding="utf-8")
-s = f.read()            # 读全部，返回字符串
+s = f.read()            # 读全部剩余内容，返回字符串
 # f.readline()          # 读一行，返回字符串
 # f.readlines()         # 读全部，返回列表
 print(s)
@@ -1679,9 +1797,774 @@ print(my_list, type(my_list))        # list
 
 ---
 
+# 十一、 AI应用实战
+
+项目背景：**《AI 智能伴侣》** —— 用户选一个人设（昵称 + 性格），就能和 AI 以该人设聊天。核心是把前面学的 Python、面向对象、异常、文件，加上 Web 框架 FastAPI 和大模型 API 串起来。
+
+## 11.1 网络基础与 HTTP
+
+写 Web 之前先弄清三件事：**怎么找到机器**（IP）、**怎么记住地址**（域名）、**怎么找到机器上的程序**（端口），以及客户端和服务器**用什么格式对话**（HTTP）。
+
+### 11.1.1 IP、域名、端口
+
+| 概念 | 作用 | 说明 |
+|---|---|---|
+| **IP** | 定位互联网上的**设备** | IPv4 是 32 位，写成四段十进制（`132.12.86.125`），每段 0~255；`127.0.0.1` 是本机 |
+| **域名** | 降低 IP 的记忆成本 | 靠 **DNS** 解析成 IP；`localhost` 等价于 `127.0.0.1` |
+| **端口** | 定位设备上的**程序** | 0~65535；HTTP 默认 80，HTTPS 默认 443 |
+
+> 访问 `www.baidu.com` 的完整链路：DNS 把域名解析成 IP → 用 IP 找到服务器 → 用端口（443）找到服务器上的具体应用。
+
+### 11.1.2 HTTP 协议
+
+**超文本传输协议**，规定客户端与服务器之间数据传输的格式。浏览器访问网站、前端调后端、调用大模型 API，全都走 HTTP。
+
+**三个特点：**
+
+- **基于文本**，底层走 TCP（三次握手，可靠）
+- **请求-响应模型**：必须先有请求才有响应，一一对应
+- **无状态**：服务端不记录历史交互，每次请求独立。缺点是多请求间不能共享数据，优点是快
+
+### 11.1.3 请求与响应格式
+
+**请求 = 请求行 + 请求头 + 空行 + 请求体**
+
+| 部分 | 内容 |
+|---|---|
+| 请求行 | 请求方式 + 资源路径 + 协议版本 |
+| 请求头 | `key: value` 形式：`Host`、`User-Agent`、`Content-Type`、`Content-Length` 等 |
+| 请求体 | 请求参数（GET 没有，POST 有） |
+
+- **GET**：参数拼在 URL 上（`?name=Python&status=1`），有长度限制
+- **POST**：参数放在请求体里，无长度限制
+
+**响应 = 响应行 + 响应头 + 空行 + 响应体**
+
+| 状态码 | 含义 |
+|---|---|
+| 200 | 请求成功 |
+| 400 | 请求参数错误 |
+| 404 | 资源不存在（URL 错或已删除） |
+| 500 | 服务器内部错误 |
+
+---
+
+## 11.2 调用大模型 API
+
+项目的智能来自大模型。这一节讲清楚：DeepSeek 接口长什么样、参数怎么填、以及**模型没有记忆这件事怎么绕过**。
+
+### 11.2.1 DeepSeek 接口
+
+- **URL**：`https://api.deepseek.com/chat/completions`
+- **方式**：POST
+- **请求头**：`Content-Type: application/json`、`Authorization: Bearer ${DEEPSEEK_API_KEY}`
+
+```json
+{
+    "model": "deepseek-v4-pro",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello!"}
+    ],
+    "thinking": {"type": "enabled"},
+    "reasoning_effort": "high",
+    "stream": false
+}
+```
+
+**参数含义：**
+
+| 参数 | 说明 |
+|---|---|
+| `model` | `deepseek-v4-pro`（旗舰，更聪明）/ `deepseek-v4-flash`（轻量，更快更便宜）。**必填** |
+| `messages` | 消息列表。**必填** |
+| `thinking` | `enabled` 开思考模式，`disabled` 关 |
+| `reasoning_effort` | 推理强度，普通请求默认 `high` |
+| `stream` | 是否流式输出 |
+
+**三种角色（role）：**
+
+- `system`：系统提示词，设定人设、规则
+- `user`：用户说的话
+- `assistant`：模型自己的回复
+
+> 只有 `model` 和 `messages` 是必填，其余可选。
+
+### 11.2.2 会话记忆：上下文拼接
+
+**问题**：模型本身没有记忆。你问"12 个苹果分给 3 个人"，它答得出来；接着问"那 2 个人呢"，它完全不知道你在说什么。
+
+**原因**：服务端不保存上下文，每次请求都是独立的。
+
+**解法**：把历史对话全部拼进 `messages` 一起发过去，"滚雪球"。
+
+```python
+messages = [
+    {"role": "system", "content": "你是一名可爱的AI助手，名字叫小甜甜"},
+    {"role": "user", "content": "12个苹果,3个人怎么均分?"},
+    {"role": "assistant", "content": "每人 4 个哟～ 12÷3=4"},
+    {"role": "user", "content": "那2个人呢?"},     # 模型这下能接上了
+]
+```
+
+这是业界通用的 **上下文拼接（Full Context）**，DeepSeek、通义、文心等 OpenAI 格式接口都适用。
+
+| 优点 | 缺点 |
+|---|---|
+| 不需要额外组件、全平台兼容、效果稳定 | 上下文无限膨胀（烧 token）、有最大 token 限制、长对话冗余 |
+
+**优化方向：**
+
+- **滑动窗口**：只保留最近 N 轮
+- **压缩上下文**：把早期对话总结成一段话
+- **RAG**：结合向量库，只喂相关的历史
+
+### 11.2.3 代码调用
+
+安装依赖：`uv add openai`（或 `pip install openai`）。DeepSeek 兼容 OpenAI SDK，换个 `base_url` 即可。
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ.get('DEEPSEEK_API_KEY'),   # 从环境变量读，不要写死在代码里
+    base_url="https://api.deepseek.com")
+
+response = client.chat.completions.create(
+    model="deepseek-v4-pro",
+    messages=[
+        {"role": "system", "content": "你是一名温柔可爱的AI助理"},
+        {"role": "user", "content": "你是谁?"},
+    ],
+    stream=False,
+    reasoning_effort="high",
+    extra_body={"thinking": {"type": "enabled"}}
+)
+
+print(response.choices[0].message.content)
+```
+
+> ⚠️ **api_key 是账号密钥，绝不写进代码**（容易泄露、造成经济损失），放本地环境变量。改完环境变量要**重启 PyCharm** 才生效。
+
+---
+
+## 11.3 FastAPI 基础
+
+FastAPI 是服务端的骨架：**用装饰器把「路径」和「函数」绑起来**，别人访问这个路径，函数就执行。这一节从写第一个接口讲到异步，是后面项目的全部基础。
+
+### 11.3.1 入门程序
+
+**FastAPI** 是高性能 Web 框架，基于 Python 类型提示构建 API 服务。
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()                      # 1. 创建实例
+
+@app.get("/")                        # 2. 装饰器绑定 路径 ←→ 函数
+def root():
+    return {"message": "默认接口"}
+
+@app.get("/users")
+def users():
+    return [{"id": 1, "name": "张益达", "age": 18}]
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)    # 3. 启动
+```
+
+**装饰器** `@app.get("/users")`：不修改原函数，给它附加"被访问这个路径时执行"的能力。`app` 是实例名，`get` 是请求方式。
+
+安装：`uv add fastapi uvicorn`（uvicorn 是服务器）
+
+### 11.3.2 Pydantic 模型
+
+**问题**：用字典传数据没有结构约束，容易出现字段名不一致、拼错、漏传。
+
+**解法**：用 Pydantic 模型（继承 `BaseModel`）把数据结构定义成类，FastAPI 自动做**校验、转换、序列化**。
+
+```python
+from pydantic import BaseModel
+
+class User(BaseModel):
+    id: int
+    name: str
+    age: int | None = None        # 有默认值 = 可选，不传也行
+
+# 必须用关键字参数创建
+u = User(id=1, name="Alice", age=18)
+```
+
+> 继承 `BaseModel` 后，构造对象**必须用关键字参数**，可读性和可维护性都更好。
+
+### 11.3.3 接口文档
+
+启动后访问 `http://localhost:8000/docs`，FastAPI 自动生成 Swagger 文档，可以直接 **Try it out** 测试。
+
+想文档更详细，在装饰器上加描述参数：
+
+```python
+app = FastAPI(title="入门程序接口文档", version="1.1.1", description="这是我的第一个FastAPI程序")
+
+@app.get("/users",
+         tags=["用户管理"],                    # 分组
+         summary="获取用户列表",               # 接口名
+         description="查询所有用户信息",        # 详细描述
+         response_model=list[User])           # 响应数据模型
+def get_users():
+    ...
+```
+
+### 11.3.4 同步与异步
+
+| 模型 | 特点 | 比喻 |
+|---|---|---|
+| **同步** | 阻塞、等待、串行 | 厨师做完一道菜才做下一道 |
+| **异步** | 非阻塞、不等待、并发 | 菜下锅后转身做别的，时不时看一眼熟没熟 |
+
+**计算机世界的三个层级：**
+
+- **进程**：一个运行的程序（微信、Chrome），有独立内存
+- **线程**：进程内真正干活的单位，可并发，但创建开销大、切换有成本
+- **协程**：用户态的轻量任务，同一线程内协作调度，**遇到 I/O 主动让出控制权**
+
+协程的调度器叫 **Event Loop（事件循环）**：不断从任务队列取协程执行，遇到 `await` 标记的耗时 I/O 就挂起它、去跑下一个，等结果回来再接着执行。
+
+```python
+import asyncio, time
+from fastapi import FastAPI
+
+app = FastAPI()
+
+def mock_io_task():                   # 同步：依次等待
+    time.sleep(3)
+
+async def mock_async_task():          # 异步：可并发
+    await asyncio.sleep(3)
+
+@app.get("/sync_demo")
+def sync_handle():
+    t1 = time.time()
+    mock_io_task(); mock_io_task(); mock_io_task()   # 约 9 秒
+    return {"耗时": round(time.time() - t1, 2)}
+
+@app.get("/async_demo")
+async def async_handle():
+    t1 = time.time()
+    await asyncio.gather(              # 三个并发，约 3 秒
+        mock_async_task(), mock_async_task(), mock_async_task()
+    )
+    return {"耗时": round(time.time() - t1, 2)}
+```
+
+> `async def` 定义的是**协程函数**（调用返回协程对象），`await` 后面必须是**可等待对象**（协程/任务），且所在函数必须被 `async` 修饰。
+
+---
+
+## 11.4 项目：AI 智能伴侣
+
+把前面所有零件装成一台机器：前端拿预设 → 建会话 → 聊天 → 存历史。这一节按**接口开发顺序**推进，每个功能都是「接口信息 → 请求/响应 → 代码」。
+
+### 11.4.1 环境准备
+
+**前端**：解压 `nginx-ai-partner.zip` 到**无中文无空格**目录，双击 `nginx.exe` 启动（占 88 端口）；停止用 `nginx.exe -s stop`。
+
+**服务端**：新建 FastAPI 项目 `ai_partner`，把 `data` 目录拷进去。
+
+```python
+app = FastAPI(title="AI智能伴侣",
+              description="一款基于人工智能的情感陪伴应用",
+              version="1.0.0")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+**交互流程：**
+
+1. 浏览器请求 `http://localhost:88`，Nginx 返回 `index.html`
+2. 页面渲染后自动请求 `http://localhost:88/api/presets` 拿预设伴侣
+3. Nginx 看到 `/api` 开头，转发给 `http://localhost:8000`
+4. FastAPI 处理，返回 JSON 给 Nginx，Nginx 再给前端
+5. 前端渲染展示
+
+### 11.4.2 前后端分工与反向代理
+
+| 角色 | 职责 | 端口 |
+|---|---|---|
+| **前端** | 渲染页面（Vue/HTML） | Nginx 88 |
+| **服务端** | 业务逻辑 + 对接大模型 | FastAPI 8000 |
+| **数据** | 初期 JSON 文件，后期 MySQL | — |
+
+前端所有 `/api` 开头的请求由 Nginx 反向代理到 8000 端口：
+
+```nginx
+server {
+    listen       88;
+    location / { root html; index index.html; }
+    location /api { proxy_pass http://localhost:8000; }
+}
+```
+
+> 浏览器地址栏访问 `http://localhost:88`（前端），再由前端去请求 `http://localhost:8000`（服务端）。**不要直接访问 8000**，否则跨域且拿不到页面。
+
+### 11.4.3 REST 接口规范
+
+**REST**（表述性状态转换）：**用 URL 定位资源，用 HTTP 动词描述操作。**
+
+| 操作 | 传统写法（暴露行为） | REST 写法 |
+|---|---|---|
+| 查 id=1 | `/user/getById?id=1` | `GET /users/1` |
+| 新增 | `/user/saveUser` | `POST /users` |
+| 修改 | `/user/updateUser` | `PUT /users` |
+| 删除 | `/user/deleteUser?id=1` | `DELETE /users/1` |
+
+- 资源名用**复数**：`users`、`books`、`sessions`
+- REST 是**约定，不是规定**，可以打破
+
+### 11.4.4 统一响应与预设加载
+
+所有接口统一返回 `{"code": 200, "message": "...", "data": ...}`，用 Pydantic 模型固定：
+
+```python
+class ApiResponse(BaseModel):
+    code: int = 200
+    message: str = "操作成功"
+    data: Any = None
+```
+
+```python
+COMPANION_PRESETS_PATH = "data/companion_presets.json"
+
+@app.get("/api/presets", summary="获取所有AI伴侣预设数据", response_model=ApiResponse)
+async def get_companion_presets():
+    with open(COMPANION_PRESETS_PATH, "r", encoding="utf-8") as f:
+        presets_list = json.load(f)
+    presets_list.sort(key=lambda p: p["sort_order"])
+    return ApiResponse(message="获取预设列表成功", data=presets_list)
+```
+
+### 11.4.5 新建会话
+
+一个会话一个 JSON 文件，落在 `sessions/` 目录。
+
+```python
+class CreateSessionRequest(BaseModel):
+    nick_name: str      # 伴侣昵称
+    nature: str         # 伴侣性格
+
+SESSIONS_DIR = "sessions"
+if not os.path.exists(SESSIONS_DIR):
+    os.mkdir(SESSIONS_DIR)
+
+def get_session_file_path(session_name) -> str:
+    return f"{SESSIONS_DIR}/{session_name}.json"
+
+@app.post("/api/sessions", summary="创建新会话", response_model=ApiResponse)
+async def create_session(request: CreateSessionRequest) -> ApiResponse:
+    session_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    session_data = {
+        "session_name": session_name,
+        "nick_name": request.nick_name,
+        "nature": request.nature,
+        "messages": []
+    }
+    with open(get_session_file_path(session_name), "w", encoding="utf-8") as f:
+        json.dump(session_data, f, ensure_ascii=False, indent=2)
+    return ApiResponse(message="创建会话成功", data=session_name)
+```
+
+> 请求体 JSON 的 key 与 Pydantic 模型属性名一致，FastAPI 就能自动装配成对象。
+
+### 11.4.6 与 AI 交互（核心）
+
+**系统提示词模板：**
+
+```python
+SYSTEM_PROMPT_TEMPLATE = """你叫 %s，现在是用户的真实伴侣，请完全代入伴侣角色。
+    规则：
+        1. 每次只回1条消息
+        2. 禁止任何场景或状态描述性文字
+        3. 匹配用户的语言
+        4. 回复简短，像微信聊天一样
+        5. 有需要的话可以用❤️🌸等emoji表情
+        6. 用符合伴侣性格的方式对话
+        7. 回复的内容, 要充分体现伴侣的性格特征
+        8. 不要太肉麻（比如想你之类的，就日常聊天）
+    伴侣性格：
+        - %s
+    你必须严格遵守上述规则来回复用户。
+    """
+```
+
+**接口实现（读历史 → 拼消息 → 调模型 → 存回历史）：**
+
+```python
+@app.post("/api/chat", summary="与AI交互(聊天)", response_model=ApiResponse)
+async def chat(request: ChatRequest) -> ApiResponse:
+    system_prompt = SYSTEM_PROMPT_TEMPLATE % (request.nick_name, request.nature)
+
+    with open(get_session_file_path(request.session_name), "r", encoding="utf-8") as f:
+        session_data = json.load(f)
+    history_messages = session_data["messages"]
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        *history_messages,                      # 解包历史消息
+        {"role": "user", "content": request.message},
+    ]
+
+    response = client.chat.completions.create(
+        model="deepseek-flash",
+        messages=messages,
+        stream=False,
+        reasoning_effort="high",
+        extra_body={"thinking": {"type": "disabled"}}
+    )
+    ai_message = response.choices[0].message.content
+
+    session_data["messages"].append({"role": "user", "content": request.message})
+    session_data["messages"].append({"role": "assistant", "content": ai_message})
+    with open(get_session_file_path(request.session_name), "w", encoding="utf-8") as f:
+        json.dump(session_data, f, ensure_ascii=False, indent=2)
+
+    return ApiResponse(data=ai_message)
+```
+
+> 模型看起来"记得"上下文，其实是我们每次把历史全发过去。
+
+### 11.4.7 会话列表 / 加载 / 删除
+
+```python
+@app.get("/api/sessions", summary="获取会话列表", response_model=ApiResponse)
+async def get_session_list() -> ApiResponse:
+    files = os.listdir(SESSIONS_DIR)
+    files = [f[:-5] for f in files if f.endswith(".json")]   # 去 .json 后缀
+    files.sort(reverse=True)                                  # 按时间降序
+    return ApiResponse(data=files)
+
+# {session_name} 是路径占位符，形参同名即可接收
+@app.get("/api/sessions/{session_name}", summary="加载指定会话", response_model=ApiResponse)
+async def get_session_info(session_name: str) -> ApiResponse:
+    with open(get_session_file_path(session_name), "r", encoding="utf-8") as f:
+        return ApiResponse(data=json.load(f))
+
+@app.delete("/api/sessions/{session_name}", summary="删除指定会话", response_model=ApiResponse)
+async def delete_session(session_name: str) -> ApiResponse:
+    os.remove(get_session_file_path(session_name))
+    return ApiResponse(message="删除会话成功")
+```
+
+---
+
+## 11.5 日志与全局异常处理
+
+功能跑通只是第一步。**日志**让你能追溯线上发生了什么，**全局异常处理**保证任何一处报错都不会把整个服务拖垮、也不会给前端返回一坨 HTML 报错页。
+
+### 11.5.1 用 logging 替代 print
+
+`print` 无法控制开关、不带时间行号。改用标准库 `logging`：
+
+```python
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,     # 级别：DEBUG < INFO < WARNING < ERROR < FATAL
+    format="%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s",
+)
+```
+
+**关日志不用删代码，调级别即可：**
+
+```python
+logging.basicConfig(level=logging.FATAL)        # 常规日志全部静音
+uvicorn.run(app, host="0.0.0.0", port=8000, access_log=False)   # 连访问日志一起关
+```
+
+**同时输出控制台和文件：**
+
+```python
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler(f"logs/{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.log", encoding="utf-8")
+    ]
+)
+```
+
+> 只有级别 ≥ 配置级别的日志才会被记录。
+
+### 11.5.2 全局异常处理器
+
+**不处理的后果**：服务端报错、前端只收到 `Internal Server Error`，拿不到统一格式。
+
+给每个接口套 `try...except` 太繁琐，用 FastAPI 的全局处理器一次性兜住：
+
+```python
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+@app.exception_handler(Exception)          # 捕获所有后端异常
+def handle_exception(request: Request, exc: Exception):
+    logging.error(f"当前请求：{request.url}出现异常了，异常原因：{exc}")
+    return JSONResponse(status_code=500, content={"message": "服务器开小差了,(づ￣ 3￣)づ"})
+```
+
+**`Request` 对象**能取到：`request.url`、`request.method`、`request.headers`、`request.client`、`request.cookie`。路径函数只要声明 `request: Request`，FastAPI 就会自动注入本次请求对象。
+
+---
+
+## 11.6 SQLAlchemy（ORM）
+
+> 文件存数据的四个痛点：**并发冲突**、统计查询慢、增删改繁琐、权限难控。换数据库解决。
+
+**ORM 映射关系：**
+
+| 数据库 | Python |
+|---|---|
+| 表 Table | 类 Class |
+| 行 Row | 对象 Object |
+| 字段 Column | 属性 Attribute |
+
+### 11.6.1 建立映射
+
+```python
+from sqlalchemy import create_engine, Integer, String, DateTime
+from sqlalchemy.orm import Mapped, mapped_column, DeclarativeBase, Session
+
+engine = create_engine("mysql+pymysql://root:1234@localhost:3306/db02", echo=True)
+
+class Base(DeclarativeBase):
+    pass
+
+class AiMessage(Base):
+    __tablename__ = "ai_message"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True, comment='主键')
+    session_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    content: Mapped[str] = mapped_column(String(500), nullable=False)
+    create_time: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+```
+
+URL 结构：`mysql+pymysql://用户:密码@主机:端口/数据库`
+- `Mapped[类型]`：标注属性类型（Python 类型）
+- `mapped_column(...)`：描述字段（SQL 类型、主键、自增、注释、是否可空）
+
+### 11.6.2 连接池
+
+建一次连接要 TCP 三次握手 + 认证 + 分配资源，30~100ms。每次请求都新建会拖垮性能，所以用**连接池**：提前建好一批，用完归还复用（SQLAlchemy 默认已启用）。
+
+```python
+engine = create_engine(url, echo=True, pool_size=5, max_overflow=10, pool_recycle=3600)
+```
+
+| 参数 | 含义 |
+|---|---|
+| `pool_size` | 核心连接数，常驻（编制内） |
+| `max_overflow` | 溢出连接数，用完即关（临时工） |
+| `pool_recycle` | 连接最长存活秒数，超时销毁重建，防 MySQL 主动断开 |
+
+### 11.6.3 增删改查
+
+```python
+from sqlalchemy import Select, select, Update, Delete, and_, or_
+
+with Session(engine) as session:                 # with 自动 close
+    # 增
+    session.add(AiMessage(session_id=1, role="user", content="你好", create_time=datetime.now()))
+
+    # 查
+    row = session.execute(Select(AiMessage).where(AiMessage.id == 1)).scalars().one()
+    session.get(AiMessage, 1)                    # 按主键查，更简洁
+    rows = session.execute(Select(AiMessage).where(AiMessage.content.like('%好%'))).scalars().all()
+
+    # 多条件 and / or
+    session.execute(Select(AiMessage).where(and_(AiMessage.session_id == 1, AiMessage.role == "user")))
+    session.execute(Select(AiMessage).where(or_(AiMessage.id == 8, AiMessage.role == "user")))
+
+    # 排序 + 分页
+    session.execute(Select(AiMessage).order_by(AiMessage.create_time.desc())
+                                       .offset(0).limit(5))   # 起始=(页码-1)*每页条数
+
+    # 改
+    session.execute(Update(AiMessage).where(AiMessage.id == 1).values(content="我爱中国"))
+    msg = session.get(AiMessage, 3); msg.content = "改"; session.commit()
+
+    # 删
+    session.execute(Delete(AiMessage).where(AiMessage.id.in_([8, 12])))
+    session.commit()
+```
+
+**结果格式控制：**
+
+| 方法 | 返回 |
+|---|---|
+| `.all()` | Row 对象列表（可用 `row[0]` 索引、`row.列名` 属性访问） |
+| `.scalars().all()` | 直接返回第一列（ORM 对象）列表 |
+| `.mappings().all()` | 每行转字典，可直接返回 JSON |
+
+> ORM 对象不能直接序列化，需先 `jsonable_encoder()` 转字典。
+
+### 11.6.4 Depends 依赖注入
+
+"取 session / commit / rollback / 关 session" 每个接口都要写一遍。用 `Depends` 抽出去——**你只声明需要什么，FastAPI 负责怎么拿、什么时候清理。**
+
+```python
+# app/db/database.py
+async def get_session():
+    session = session_factory()
+    try:
+        yield session                  # 暂停，把 session 交给路由函数
+        await session.commit()         # 没异常就提交
+    except Exception as e:
+        await session.rollback()       # 有异常回滚
+        raise e                        # 继续抛出，交给全局异常处理器
+    finally:
+        await session.close()          # 一定执行
+```
+
+```python
+@app.get("/api/presets", response_model=ApiResponse)
+async def load_presets(session: AsyncSession = Depends(get_session)) -> ApiResponse:
+    result = await session.execute(Select(AiPreset).order_by(AiPreset.sort_order.asc()))
+    return ApiResponse(data=jsonable_encoder(result.scalars().all()))
+```
+
+**`yield` 是函数的暂停键：** `return` 交完就死，`yield` 把东西递出去、人还留在屋里，等外面用完再回来收尾。
+
+| 关键字 | 行为 | 函数状态 |
+|---|---|---|
+| `return` | 返回值，函数结束，局部变量销毁 | 死亡 |
+| `yield` | 返回值，函数挂起，保留现场 | 挂起，可继续 |
+
+> 异步下 `await` 只作用于紧跟的表达式，必须 `await session.execute(...)` 拿到结果后再 `.scalars().all()`。
+
+---
+
+## 11.7 项目重构
+
+单文件写到几百行就会失控。这一节讲**怎么把一个 main.py 拆成可维护的项目结构**：先讲拆分思路，再讲三个落地工具（包、APIRouter、lifespan）。
+
+### 11.7.1 拆分模块 vs 拆分包
+
+**方式一：平铺模块**
+
+```text
+ai_partner/
+  ├── config.py          # AI 交互配置
+  ├── database.py        # 数据库连接
+  ├── models.py          # ORM 模型
+  ├── schemas.py         # Pydantic 模型
+  ├── presets_route.py   # 预设相关接口
+  ├── sessions_route.py  # 会话相关接口
+  ├── chat_route.py      # AI 对话接口
+  └── main.py            # 程序入口
+```
+
+问题：**模块膨胀**。models.py 现在 3 个模型还好，涨到几十个就没法维护。
+
+**方式二：拆分包**（推荐）
+
+```text
+ai_partner/
+  ├── app/
+  │    ├── db/        # database.py, models.py
+  │    ├── routers/   # presets.py, sessions.py, chat.py
+  │    ├── schemas/   # schemas.py
+  │    ├── utils/     # util.py
+  │    └── ai/        # config.py
+  ├── static/
+  └── main.py
+```
+
+> **平铺适合一次性脚本，包结构适合持续演进的项目。** 实践中往往先按方式一拆，不够用再升级到方式二。
+
+每个包必须有 `__init__.py`，在其中用 `__all__` 声明对外暴露的成员：
+
+```python
+from .database import get_session, init_db, close_db
+from .models import AiSession, AiPreset, AiMessage
+
+__all__ = ["get_session", "AiSession", "AiPreset", "AiMessage", "init_db", "close_db"]
+```
+
+> `.` 表示当前包，`..` 表示上一级包。
+
+### 11.7.2 APIRouter
+
+把路由按业务拆到独立文件，不在 main.py 里堆。
+
+```python
+# app/routers/sessions.py
+from fastapi import Depends, APIRouter
+
+router = APIRouter(prefix="/api", tags=["会话管理"])   # 统一前缀与分组
+
+@router.post("/sessions", summary="创建新会话", response_model=ApiResponse)
+async def create_session(request: CreateSessionRequest, session: AsyncSession = Depends(get_session)):
+    ...
+```
+
+```python
+# main.py
+from app.routers import presets_router, sessions_router, chat_router
+
+app = FastAPI(...)
+app.include_router(presets_router)
+app.include_router(sessions_router)
+app.include_router(chat_router)
+```
+
+好处：**模块化、可复用（统一 prefix/tags/依赖）、可插拔**。重构后 main.py 只剩创建实例、基础配置、启动代码。
+
+### 11.7.3 lifespan 生命周期
+
+**问题**：连接池在模块导入时创建，项目退出时才释放——建得太早，放得太晚。
+
+`lifespan` 让你在**真正启动**和**真正关闭**两个时机执行代码：
+
+```python
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def start_and_stop(app: FastAPI):
+    logging.info("服务器启动，初始化连接池")
+    await init_db()
+    yield                                   # 暂停，开始接收请求
+    logging.info("服务器关闭，释放资源")
+    await close_db()
+
+app = FastAPI(..., lifespan=start_and_stop)
+```
+
+```python
+# app/db/database.py
+engine: AsyncEngine = None
+session_factory = None
+
+async def init_db():
+    global engine, session_factory
+    engine = create_async_engine("mysql+aiomysql://root:1234@localhost:3306/ai_partner_db", echo=True)
+    session_factory = async_sessionmaker(engine)
+
+async def close_db():
+    if engine:
+        await engine.dispose()
+```
+
+> `yield` 之前是启动逻辑，之后是关闭逻辑。同理适用于加载大模型、预热缓存等只需做一次的重活。
+
+---
+
 # 附录：速查表
 
-按「要做什么 → 怎么写」组织的三张速查表，复习和写代码时直接查。
+按「要做什么 → 怎么写」组织的五张速查表，复习和写代码时直接查。
 
 ## 附录一：基础语法
 
@@ -1757,3 +2640,51 @@ print(my_list, type(my_list))        # list
 | 追加写入 | 模式用 `"a"` |
 | 序列化 JSON | `json.dump(数据, f, ensure_ascii=False, indent=2)` |
 | 反序列化 JSON | `json.load(f)` |
+
+## 附录四：经典坑速查
+
+| 现象 | 原因 | 正确做法 |
+|---|---|---|
+| `[[0]*3]*3` 改一行全变 | `*` 复制的是同列表的**引用** | `[[0]*3 for _ in range(3)]` |
+| `def f(x, lst=[])` 越调越长 | 默认值在**定义时只求值一次** | 默认写 `None`，函数内再建 `[]` |
+| `{1, 1.0, True}` 只剩一个 | hash 相等且 `==` 为真即视为同一元素 | 需要区分类型时用 `(type(x), x)` 做键 |
+| `a[1:3] = 100` 报 TypeError | 切片赋值右侧必须**可迭代** | 写 `a[1:3] = [100]` |
+| 浅拷贝嵌套列表仍互相影响 | `[:]` 只复制外层，内层还是引用 | 用 `copy.deepcopy()` |
+| `"a--b".split("-")` 多出空串 | 带参 split 保留空字段 | 空白分隔用**无参** `split()` |
+
+> 这六条是 Python 里容易被"看起来对"绊倒的地方，面试和排错都高频出现。
+
+## 附录五：Web 与数据库
+
+| 需求 | 写法 |
+|---|---|
+| 创建应用 | `app = FastAPI(title=..., version=...)` |
+| 定义 GET 接口 | `@app.get("/users")` |
+| 定义 POST 接口 | `@app.post("/users")` |
+| 启动服务 | `uvicorn.run(app, host="0.0.0.0", port=8000)` |
+| 路径参数 | `@app.get("/sessions/{session_name}")` + 形参同名 |
+| 请求体模型 | `class Req(BaseModel): nick_name: str` |
+| 响应模型 | `response_model=ApiResponse` |
+| 依赖注入 | `session = Depends(get_session)` |
+| 取 Request 对象 | `def f(request: Request)` |
+| 全局异常处理器 | `@app.exception_handler(Exception)` |
+| 返回 JSON 响应 | `JSONResponse(status_code=500, content={...})` |
+| 记录日志 | `logging.info(...)` / `logging.error(...)` |
+| 关闭访问日志 | `uvicorn.run(..., access_log=False)` |
+| 创建引擎 | `create_engine("mysql+pymysql://u:p@host:port/db")` |
+| 异步引擎 | `create_async_engine("mysql+aiomysql://...")` |
+| 定义 ORM 模型 | `class X(Base): __tablename__ = "x"` |
+| 字段映射 | `id: Mapped[int] = mapped_column(Integer, primary_key=True)` |
+| 新增 | `session.add(obj); session.commit()` |
+| 按主键查 | `session.get(Model, 1)` |
+| 条件查 | `session.execute(Select(M).where(M.id == 1)).scalars().all()` |
+| 排序分页 | `.order_by(M.time.desc()).offset(0).limit(5)` |
+| 修改 | `session.execute(Update(M).where(...).values(...))` |
+| 删除 | `session.execute(Delete(M).where(M.id.in_([1,2])))` |
+| ORM 转字典 | `jsonable_encoder(obj)` |
+| 拆分路由 | `router = APIRouter(prefix="/api", tags=[...])` |
+| 挂载路由 | `app.include_router(router)` |
+| 生命周期 | `FastAPI(lifespan=start_and_stop)` |
+| 上下文管理器 | `@asynccontextmanager` + `yield` |
+
+> 记住这条主线：**Nginx 收请求 → FastAPI 路由 → Depends 拿 session → SQLAlchemy 查库 → Pydantic 序列化 → 返回 JSON**。
